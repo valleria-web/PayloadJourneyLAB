@@ -11,6 +11,12 @@ last_reviewed: 2026-09-08
 
 # Public Information Architecture v1.0
 
+## Papers activation — December 2, 2026
+
+PJLAB-PAPERS-002 update: the author approved HKI-001 and the bibliographic corrections. Its local release candidate now uses the `/papers/the-human-knowledge-incorporation-society` canonical URL, indexable metadata and sitemap inclusion. A shared policy keeps future drafts noindex and excluded. Actual publication date remains unset until publication; deployment still requires separate technical authorization. See the [release preparation report](../../../dev/PJLAB-PAPERS-002-release-preparation.md). The ticket 001 paragraph below records the earlier draft state.
+
+PJLAB-PAPERS-001 supersedes the Papers reservation below. `/papers` is now an active repository with a primary navigation entry and sitemap inclusion. HKI-001 is available for local review at `/papers/the-human-knowledge-incorporation-society`, derived from the canonical `docs/research/hki/the-human-knowledge-incorporation-society.html`. The draft remains **Author Review Pending**, retains `noindex, nofollow`, and is excluded from the sitemap. No deployment or editorial approval is implied. The remaining v1.0 decisions below retain their historical context. See the [implementation report](../../../dev/PJLAB-PAPERS-001-implementation.md).
+
 Problem → practice / orientation → method / instrument → protocol → case / evidence → learning.
 
 Semantic authority: [Charter](../../../governance/semantic-identity/semantic-identity-charter-v1.0.md), current content/methods.ts, content/evidence.ts, content/cases.ts and the [active case record](../../../cases/RPJ-HORA-001/README.md). TEP public introduction is authorized by the [task](../../../operations/propagation/tasks/Codex-Task-Payload-Journey-LAB-Public-Information-Architecture-v1-TEP-Integration.md). Archive material is not current authority.

@@ -18,7 +18,8 @@ try {
   const titles = new Set(), descriptions = new Set();
   const sitemap = await (await fetch(origin + "/sitemap.xml")).text();
   const locations = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m => m[1]);
-  assert.deepEqual(locations.sort(), published.map(e => canonicalOrigin + (e.canonicalPath === "/" ? "/" : e.canonicalPath)).sort());
+  // Individual publication states are checked by verify:papers.
+  assert.deepEqual(locations.filter(url => !url.startsWith(canonicalOrigin + '/papers/')).sort(), published.map(e => canonicalOrigin + (e.canonicalPath === "/" ? "/" : e.canonicalPath)).sort());
   for (const entity of published) {
     const response = await fetch(origin + entity.canonicalPath);
     assert.equal(response.status, 200, entity.canonicalPath);

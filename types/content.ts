@@ -6,6 +6,7 @@ export type NavItem = {
 };
 
 export type CanonicalRoutePath =
+  | "/papers"
   | "/"
   | "/ai-welcome"
   | "/payload-journey"
@@ -20,7 +21,7 @@ export type CanonicalRoutePath =
   | "/ecosystem"
   | "/lablog";
 
-export type NavigationArea = "home" | "learn" | "methods" | "cases" | "lab";
+export type NavigationArea = "home" | "learn" | "methods" | "cases" | "lab" | "papers";
 
 export type PrimaryNavigationItem = {
   label: string;

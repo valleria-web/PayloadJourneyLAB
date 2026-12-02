@@ -1,0 +1,61 @@
+{
+  "beforeSha256": "2908940536287d2d9b7d675b8b2c2ce47d3b6df7bb2b597933379da03666393b",
+  "afterSha256": "98f04f09feca0de5f672f0c33a3e5d4f68896079d2122d788359572017833f8f",
+  "unchangedIntellectualSections": [
+    {
+      "id": "abstract",
+      "sha256": "f5a14d62dcc89ba49c95e3585910890851c8849ec4c219cc92c92511f02e82d1"
+    },
+    {
+      "id": "origin",
+      "sha256": "27b484bd0ee3f9adce48f680ec49c18f72c28bd17fd6ad5ab40a2d0cbbd5df4f"
+    },
+    {
+      "id": "hypothesis",
+      "sha256": "047989973ec1d68985c3f8ca3894ab6d26522fcb5a9ceda961402520bb91eb7d"
+    },
+    {
+      "id": "gap",
+      "sha256": "786da5f7e137589e4796cc641b9a0e1913f81e220dca9bcca00f4fe30d0bf9a3"
+    },
+    {
+      "id": "principles",
+      "sha256": "d3d2d6cc2cb67a1dd84203ca71b00f898bddc4d8e6e8e648a358778780301c1f"
+    },
+    {
+      "id": "education",
+      "sha256": "5c213d64987b719b5256e593bacf52dcee93abc00a37257bfd82174c4c007d69"
+    },
+    {
+      "id": "incorporation",
+      "sha256": "a8bb6336d48b0fedde08a29d56eab7e12a6cbc456b3758753d15aa145c4c1338"
+    },
+    {
+      "id": "authority",
+      "sha256": "eeb7e2c5f6f04b74039549b8eae69f0f4271433baa89affca438dbe5560a20fd"
+    },
+    {
+      "id": "economy",
+      "sha256": "117be3d6f480d4bf61447b010f1cd5180312fe0de2d23b0f066efc486fd9f060"
+    },
+    {
+      "id": "experiment",
+      "sha256": "cdac467036f50d34c6522bd4b8c224cddf0dc5a28072ac24ec902dd2c743d365"
+    },
+    {
+      "id": "limits",
+      "sha256": "e80fdb918ecf505d949fb1130b7e5bb60ef2d473bb7399297db691a1fc2190ed"
+    },
+    {
+      "id": "literature",
+      "sha256": "f0a6985761015ca3563215723b30368983a2d8eff0b2cc1020262d626c00f0a5"
+    },
+    {
+      "id": "conclusion",
+      "sha256": "0943437cda608770b9bdc79fd0fe95bc5be4f234880c985c47c4904f96ba136d"
+    }
+  ],
+  "unchangedDiagrams": 3,
+  "collaborationDisclosureUnchanged": true,
+  "approvedBibliographicCorrectionsApplied": true
+}

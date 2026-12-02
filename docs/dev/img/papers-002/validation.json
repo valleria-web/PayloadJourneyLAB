@@ -1,0 +1,30 @@
+[
+  {
+    "width": 1440,
+    "overflow": false,
+    "sections": 15,
+    "anchors": "passed",
+    "navigation": "passed"
+  },
+  {
+    "width": 1024,
+    "overflow": false,
+    "sections": 15,
+    "anchors": "passed",
+    "navigation": "passed"
+  },
+  {
+    "width": 390,
+    "overflow": false,
+    "sections": 15,
+    "anchors": "passed",
+    "navigation": "passed"
+  },
+  {
+    "width": 320,
+    "overflow": false,
+    "sections": 15,
+    "anchors": "passed",
+    "navigation": "passed"
+  }
+]
