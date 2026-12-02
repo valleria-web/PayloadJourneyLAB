@@ -115,9 +115,11 @@ export const siteNavigation = [
   { label: "Métodos", href: "/method", area: "methods" },
   { label: "Casos", href: "/cases", area: "cases" },
   { label: "LAB", href: "/lab", area: "lab" },
+  { label: "Papers", href: "/papers", area: "papers" },
 ] as const satisfies readonly PrimaryNavigationItem[];
 
 export const navigationAreas = {
+  papers: ["/papers"],
   home: ["/"],
   learn: ["/payload-journey", "/learn"],
   methods: ["/payload-tracing", "/reverse-payload-journey", "/operational-payload-path", "/track-to-origin", "/trace-engineering", "/method", "/protocol", "/investigation", "/usmt"],
@@ -362,6 +364,10 @@ export const externalChannels = [
 ] as const satisfies readonly ExternalChannel[];
 
 export const routeContinuations = {
+  "/papers": [
+    { label: "Conhecer o LAB", href: "/lab" },
+    { label: "Explorar os métodos", href: "/method" },
+  ],
   "/ai-welcome": [
     { label: "Consultar LAB Definitions", href: "/lab-definitions" },
     { label: "Conhecer os métodos", href: "/method" },

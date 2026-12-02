@@ -1,0 +1,8 @@
+{
+  "monthlyIncome": 400,
+  "monthlyContribution": 50,
+  "household": "Despesas domésticas básicas cobertas externamente e excluídas do orçamento empresarial.",
+  "market": "Friedberg e arredores, Alemanha",
+  "period": "Janeiro–dezembro de 2027",
+  "scenario": { "batches": 15, "cupsPerBatch": 3, "price": 5.9, "ingredients": 50 }
+}

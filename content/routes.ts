@@ -2,6 +2,14 @@ import { createdArchitectureEntities } from "@/content/public-information-archit
 import { siteConfig } from "@/config/site";
 
 export const thematicRoutes = {
+  papers: {
+    path: "/papers",
+    eyebrow: "Pesquisa e publicações",
+    title: "Papers",
+    description: "Ensaios, propostas e investigações do Payload Journey LAB. Cada documento preserva sua versão, autoria e estado editorial.",
+    metadataTitle: "Papers | Payload Journey LAB",
+    metadataDescription: "Repositório de ensaios, propostas teóricas, investigações e publicações metodológicas do Payload Journey LAB.",
+  },
   aiWelcome: {
     path: "/ai-welcome",
     eyebrow: "Canonical within Payload Journey LAB",

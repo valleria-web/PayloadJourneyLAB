@@ -322,18 +322,18 @@ export const publicInformationArchitecture = [
     "id": "papers",
     "name": "Papers",
     "canonicalPath": "/papers",
-    "decision": "RESERVE",
-    "lifecycle": "Awaiting first genuine paper",
-    "pageRole": "Future publication index",
+    "decision": "KEEP",
+    "lifecycle": "Active repository; HKI-001 author-approved release candidate",
+    "pageRole": "Publication index",
     "primaryQuestion": "Which research papers are available?",
     "primaryAudience": "Students, developers and software investigators",
-    "primaryCta": "Explore current definitions",
-    "primaryCtaHref": "/lab-definitions",
-    "inboundLinks": [],
+    "primaryCta": "Read Paper",
+    "primaryCtaHref": "/papers/the-human-knowledge-incorporation-society",
+    "inboundLinks": ["/"],
     "outboundLinks": [
-      "/lab-definitions"
+      "/papers/the-human-knowledge-incorporation-society"
     ],
-    "implementationPriority": "Future"
+    "implementationPriority": "P1"
   },
   {
     "id": "definitions",

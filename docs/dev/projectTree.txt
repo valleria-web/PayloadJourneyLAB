@@ -1,0 +1,101 @@
+CODE v2/
+|-- .agents
+|-- .vscode
+|-- app
+|   |-- about
+|   |-- ai-welcome
+|   |-- api
+|   |   \-- experiments
+|   |       \-- milchkonfekt
+|   |-- cases
+|   |   \-- rpj-hora-001
+|   |-- ecosystem
+|   |-- experiments
+|   |   \-- milchkonfekt
+|   |-- investigation
+|   |-- lab
+|   |-- lab-definitions
+|   |-- lablog
+|   |-- learn
+|   |-- method
+|   |-- operational-payload-path
+|   |-- payload-journey
+|   |-- payload-tracing
+|   |-- protocol
+|   |-- reverse-payload-journey
+|   |-- trace-engineering
+|   |-- track-to-origin
+|   \-- usmt
+|-- components
+|   |-- diagrams
+|   |-- layout
+|   |-- pages
+|   |-- sections
+|   |-- seo
+|   \-- ui
+|-- config
+|-- content
+|-- docs
+|   |-- archive
+|   |   |-- completed-tasks
+|   |   |-- historical-prompts
+|   |   |-- old-definitions
+|   |   \-- website-evolution
+|   |       |-- homepage-refactor
+|   |       |   \-- baseline
+|   |       |-- initial-cycle
+|   |       |-- v2
+|   |       \-- v3
+|   |-- cases
+|   |   \-- RPJ-HORA-001
+|   |-- dev
+|   |   \-- img
+|   |-- governance
+|   |   \-- semantic-identity
+|   |-- methods
+|   |   |-- operational-payload-path
+|   |   |-- payload-journey
+|   |   |-- reverse-payload-journey
+|   |   |-- trace-engineering
+|   |   |-- track-to-origin
+|   |   \-- usmt
+|   |-- operations
+|   |   |-- ai-readiness
+|   |   |-- documentation
+|   |   |   |-- inventory
+|   |   |   \-- tasks
+|   |   |-- propagation
+|   |   |   |-- baselines
+|   |   |   |   \-- 2026-07-27
+|   |   |   |       \-- evidence
+|   |   |   |           |-- case-file-001
+|   |   |   |           |-- commands
+|   |   |   |           |-- documents
+|   |   |   |           |-- links
+|   |   |   |           |-- metadata
+|   |   |   |           \-- routes
+|   |   |   |-- editorial-research
+|   |   |   |-- implementations
+|   |   |   |   \-- ai-welcome
+|   |   |   |-- reports
+|   |   |   \-- tasks
+|   |   |       |-- ai-welcome
+|   |   |       \-- propagation-baseline
+|   |-- PJLAB TEMPORADA 2
+|   |-- product
+|   |   \-- website
+|   |       \-- information-architecture
+|   \-- research
+|-- documents
+|   \-- experiments
+|       \-- milchkonfekt
+|-- lib
+|   \-- experiments
+|       \-- milchkonfekt
+|-- public
+|   |-- brand
+|   \-- images
+|       \-- experiments
+|           \-- milchkonfekt
+|-- scripts
+\-- types

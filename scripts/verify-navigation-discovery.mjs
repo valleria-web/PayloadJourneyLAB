@@ -8,6 +8,7 @@ const configuredUrl = process.env.NAVIGATION_VERIFY_URL;
 const port = process.env.NAVIGATION_VERIFY_PORT ?? "3216";
 const origin = configuredUrl ?? `http://127.0.0.1:${port}`;
 const routes = [
+  "/papers",
   "/payload-tracing", "/reverse-payload-journey", "/operational-payload-path", "/track-to-origin", "/trace-engineering", "/cases/rpj-hora-001",
   "/",
   "/ai-welcome",
@@ -23,6 +24,7 @@ const routes = [
   "/ecosystem",
 ];
 const expectedAreas = new Map([
+  ["/papers", "Papers"],
   ["/payload-tracing", "Métodos"],
   ["/reverse-payload-journey", "Métodos"],
   ["/operational-payload-path", "Métodos"],
@@ -132,7 +134,7 @@ try {
   assert(/name="robots" content="noindex"/.test(hiddenLabLogHtml), "/lablog: noindex gerado por notFound ausente");
 
   const home = pages.get("/");
-  const headerOrder = ["Início", "Aprender", "Métodos", "Casos", "LAB"];
+  const headerOrder = ["Início", "Aprender", "Métodos", "Casos", "LAB", "Papers"];
   let previous = -1;
   for (const label of headerOrder) {
     const current = home.indexOf(`>${label}</a>`, previous + 1);
@@ -157,7 +159,9 @@ try {
   assert(location.endsWith("/lab#sobre"), `/about: destino incorreto — ${location}`);
 
   const sitemap = await (await fetch(`${origin}/sitemap.xml`)).text();
-  const sitemapLocations = [...sitemap.matchAll(/<loc>[^<]+<\/loc>/g)];
+  // Publication URLs have their own state-aware integrity/indexing verifier.
+  const sitemapLocations = [...sitemap.matchAll(/<loc>[^<]+<\/loc>/g)]
+    .filter(([location]) => !location.includes("/papers/"));
   assert(sitemapLocations.length === routes.length, "Sitemap: quantidade de rotas incorreta");
   assert(!sitemap.includes("/lablog</loc>"), "Sitemap: LabLog oculto não deve ser publicado");
   assert(!sitemap.includes("/about</loc>"), "Sitemap: redirect legado não deve ser canônico");
@@ -187,6 +191,9 @@ try {
   assert(mobileSource.includes("triggerRef.current?.focus()"), "Mobile: retorno de foco ausente");
   assert(mobileSource.includes("aria-current"), "Mobile: estado ativo ausente");
   const expectedAppEntries = new Set([
+    "papers",
+    "api",
+    "experiments",
     "payload-tracing",
     "reverse-payload-journey",
     "operational-payload-path",

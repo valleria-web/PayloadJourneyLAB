@@ -7,6 +7,7 @@
     "build": "next build",
     "start": "next start",
     "lint": "next lint",
+    "verify:milchkonfekt": "node scripts/verify-milchkonfekt.cjs",
     "verify:homepage": "node scripts/verify-homepage.mjs",
     "verify:lab": "node scripts/verify-lab.mjs",
     "verify:lab-definitions": "node scripts/verify-lab-definitions.mjs",
@@ -21,7 +22,8 @@
     "verify:cycle-closure": "node scripts/verify-cycle-closure.mjs",
     "verify:documentation": "node scripts/verify-documentation-system.mjs",
     "verify:root-readme": "node scripts/verify-root-readme-semantics.mjs",
-    "verify:public-information-architecture": "node scripts/verify-public-information-architecture.mjs"
+    "verify:public-information-architecture": "node scripts/verify-public-information-architecture.mjs",
+    "verify:papers": "node scripts/verify-papers.mjs"
   },
   "dependencies": {
     "lucide-react": "^0.468.0",
