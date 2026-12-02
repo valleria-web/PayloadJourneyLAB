@@ -187,6 +187,8 @@ try {
   assert(mobileSource.includes("triggerRef.current?.focus()"), "Mobile: retorno de foco ausente");
   assert(mobileSource.includes("aria-current"), "Mobile: estado ativo ausente");
   const expectedAppEntries = new Set([
+    "api",
+    "experiments",
     "payload-tracing",
     "reverse-payload-journey",
     "operational-payload-path",

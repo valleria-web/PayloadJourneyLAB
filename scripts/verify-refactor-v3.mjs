@@ -348,7 +348,7 @@ try {
     .filter((entry) => entry.isDirectory() && !entry.name.startsWith("_"))
     .map((entry) => entry.name)
     .sort();
-  const expectedAppEntries = [...new Set(["about", "lablog", ...[...routeMetadata.keys()].filter(route => route !== "/").map(route => route.split("/")[1])])].sort();
+  const expectedAppEntries = [...new Set(["about", "lablog", "api", "experiments", ...[...routeMetadata.keys()].filter(route => route !== "/").map(route => route.split("/")[1])])].sort();
   assert(JSON.stringify(appEntries) === JSON.stringify(expectedAppEntries), "Diretórios de rota divergentes");
 
   const temporaryRoot = path.join(root, ".tmp");

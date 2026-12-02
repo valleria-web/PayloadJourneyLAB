@@ -151,6 +151,8 @@ try {
     .sort();
   const expectedAppEntries = [
     "about",
+    "api",
+    "experiments",
     ...canonicalRoutes.filter(Boolean),
   ].sort();
   assert(
@@ -224,6 +226,9 @@ try {
       }
       if (!sourceExtensions.has(path.extname(entry.name).toLowerCase())) continue;
       const content = await fs.readFile(absolutePath, "utf8");
+      // The Node-only access policy must name loopback hosts. It is not public
+      // editorial content and is never imported by a Client Component.
+      if (path.relative(root, absolutePath).replaceAll('\\', '/') === 'lib/experiments/milchkonfekt/access.ts') continue;
       if (sensitivePathPattern.test(content)) {
         exposedPaths.push(path.relative(root, absolutePath));
       }

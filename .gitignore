@@ -2,3 +2,8 @@ node_modules
 .next/
 *.tsbuildinfo
 .tmp/
+documents/experiments/milchkonfekt/events/
+documents/experiments/milchkonfekt/backups/
+documents/experiments/milchkonfekt/.write-lock
+documents/experiments/milchkonfekt/**/*.tmp
+.env*.local

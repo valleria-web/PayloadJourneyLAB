@@ -1,0 +1,64 @@
+const { execFileSync } = require('node:child_process');
+const { mkdtemp, copyFile, mkdir, readFile, readdir, writeFile, rm } = require('node:fs/promises');
+const path = require('node:path');
+const os = require('node:os');
+const assert = require('node:assert/strict');
+
+(async () => {
+  const temp = await mkdtemp(path.join(os.tmpdir(), 'milchkonfekt-test-'));
+  try {
+    execFileSync(process.execPath, ['node_modules/typescript/bin/tsc', 'lib/experiments/milchkonfekt/service.ts', 'lib/experiments/milchkonfekt/access.ts', '--outDir', path.join(temp, 'code'), '--module', 'commonjs', '--target', 'ES2020', '--esModuleInterop', '--skipLibCheck', '--strict'], { stdio: 'inherit' });
+    const { mutate } = require(path.join(temp, 'code/service.js'));
+    const { history, project, foundation } = require(path.join(temp, 'code/storage.js'));
+    const { indicators } = require(path.join(temp, 'code/model.js'));
+    const { authorized } = require(path.join(temp, 'code/access.js'));
+    const root = path.join(temp, 'data');
+    await mkdir(root);
+    await copyFile('documents/experiments/milchkonfekt/experiment.json', path.join(root, 'experiment.json'));
+    assert.equal((await foundation(root)).monthlyContribution, 50);
+    const data = { title: 'Teste', date: '2027-01-10', kind: 'receita', amount: 5.9, evidence: 'Recibo de teste' };
+    const first = await mutate('POST', { collection: 'transactions', data }, root);
+    const eventNames = await readdir(path.join(root, 'events'));
+    const original = await readFile(path.join(root, 'events', eventNames[0]), 'utf8');
+    await mutate('PATCH', { collection: 'transactions', id: first.id, revision: 1, reason: 'Correção do recibo', data: { ...data, amount: 11.8 } }, root);
+    await assert.rejects(mutate('PATCH', { collection: 'transactions', id: first.id, revision: 1, reason: 'Desatualizado', data }, root), e => e.status === 409);
+    assert.equal(indicators(project(await history(root))).income, 11.8);
+    assert.equal((await history(root))[1].before.data.amount, 5.9);
+    await mutate('DELETE', { collection: 'transactions', id: first.id, revision: 2, reason: 'Registro de teste' }, root);
+    assert.equal(indicators(project(await history(root))).income, 0);
+    assert.equal((await history(root)).length, 3);
+    assert.equal(await readFile(path.join(root, 'events', eventNames[0]), 'utf8'), original);
+    // A fresh process recovers all revisions independently of browser/server memory.
+    const persisted = execFileSync(process.execPath, ['-e', `require(${JSON.stringify(path.join(temp, 'code/storage.js'))}).history(${JSON.stringify(root)}).then(e => process.stdout.write(String(e.length)))`], { encoding: 'utf8' });
+    assert.equal(persisted, '3');
+    const concurrent = await Promise.allSettled(Array.from({ length: 6 }, () => mutate('POST', { collection: 'transactions', data }, root)));
+    assert(concurrent.some(r => r.status === 'fulfilled'));
+    assert(concurrent.filter(r => r.status === 'rejected').every(r => r.reason.status === 409));
+    assert.equal((await history(root)).length, 3 + concurrent.filter(r => r.status === 'fulfilled').length);
+    await writeFile(path.join(root, '.write-lock'), 'test');
+    await assert.rejects(mutate('POST', { collection: 'transactions', data }, root), e => e.status === 409);
+    await rm(path.join(root, '.write-lock'));
+    for (const invalid of [{ ...data, date: '2027-99-99' }, { ...data, date: '2027-02-30' }, { ...data, amount: -1 }, { ...data, amount: 1.111 }, { ...data, unexpected: true }]) await assert.rejects(mutate('POST', { collection: 'transactions', data: invalid }, root), e => e.status === 400);
+    await assert.rejects(mutate('POST', { collection: '../escape', data }, root), e => e.status === 400);
+    await assert.rejects(mutate('POST', { collection: 'milestones', data: { title: 'Fundação do experimento', date: '2027-01-01', status: 'Concluído', evidence: '' } }, root), e => e.status === 400);
+    const backups = await readdir(path.join(root, 'backups'));
+    assert.equal(backups.length, (await history(root)).length);
+    const backup = JSON.parse(await readFile(path.join(root, 'backups', backups[0]), 'utf8'));
+    assert.equal(backup.experiment.monthlyContribution, 50);
+    assert(Array.isArray(backup.events));
+    const restored = path.join(temp, 'restored');
+    execFileSync(process.execPath, ['scripts/restore-milchkonfekt.cjs', path.join(root, 'backups', backups[0]), restored]);
+    assert.deepEqual(await history(restored), backup.events);
+    assert.deepEqual(await foundation(restored), backup.experiment);
+    const secret = 'test-only-token-with-at-least-24-characters';
+    process.env.MILCHKONFEKT_LOCAL = '1'; process.env.MILCHKONFEKT_TOKEN = secret; process.env.NODE_ENV = 'development';
+    const request = (origin = 'http://localhost:3000', token = secret, host = 'localhost:3000') => new Request(`http://${host}/api/experiments/milchkonfekt`, { headers: { host, origin, authorization: `Bearer ${token}` } });
+    assert(authorized(request()));
+    assert(authorized(new Request('http://localhost:3000/api/experiments/milchkonfekt', { headers: { host: '127.0.0.1:3000', origin: 'http://127.0.0.1:3000', authorization: `Bearer ${secret}` } })));
+    assert(!authorized(request('https://attacker.example')));
+    assert(!authorized(request('http://localhost:3000', 'wrong')));
+    assert(!authorized(request('http://example.com', secret, 'example.com')));
+    process.env.NODE_ENV = 'production'; assert(!authorized(request()));
+    console.log('PASS: persistence, fresh process, immutable history, soft deletion, backups, concurrency, validation, indicators and access control.');
+  } finally { await rm(temp, { recursive: true, force: true }); }
+})().catch(error => { console.error(error); process.exitCode = 1; });

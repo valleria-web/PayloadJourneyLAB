@@ -7,6 +7,7 @@
     "build": "next build",
     "start": "next start",
     "lint": "next lint",
+    "verify:milchkonfekt": "node scripts/verify-milchkonfekt.cjs",
     "verify:homepage": "node scripts/verify-homepage.mjs",
     "verify:lab": "node scripts/verify-lab.mjs",
     "verify:lab-definitions": "node scripts/verify-lab-definitions.mjs",

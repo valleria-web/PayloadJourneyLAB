@@ -473,7 +473,16 @@ try {
     (count, source) => count + occurrences(source, /^\s*["']use client["'];/gm),
     0,
   );
-  assert(clientDirectives === 1, `Expected one Client Component boundary, found ${clientDirectives}`);
+  const approvedClientFiles = new Set([
+    'components/layout/MobileNavigation.tsx',
+    'app/experiments/milchkonfekt/workspace.tsx',
+  ]);
+  for (const file of sourceFiles) {
+    if (/^\s*["']use client["'];/m.test(await fs.readFile(file, 'utf8'))) {
+      assert(approvedClientFiles.has(path.relative(repositoryRoot, file).replaceAll('\\', '/')), `Unexpected Client Component: ${file}`);
+    }
+  }
+  assert(clientDirectives === approvedClientFiles.size, `Expected ${approvedClientFiles.size} approved Client Component boundaries, found ${clientDirectives}`);
 
   console.log(JSON.stringify({
     result: "pass",
