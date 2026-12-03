@@ -15,7 +15,27 @@ export type Paper = {
   releaseStage: "Draft" | "Release Candidate" | "Published";
   publicationDate?: string;
   source: string;
+  authorApprovalDate?: string;
+  series?: { id: string; name: string; position: number };
+  conceptualRole?: string;
+  guidingQuestion?: string;
+  scopeNote?: string;
+  relatedDocuments?: readonly { id: string; relationship: "foundation" | "continuation" }[];
 };
+
+export function groupPapers(catalog: readonly Paper[]) {
+  const groups = new Map<string, { id: string; title: string; papers: Paper[] }>();
+  for (const paper of catalog) {
+    const id = paper.series?.id ?? "independent";
+    const group = groups.get(id) ?? { id, title: paper.series?.name ?? "Independent research", papers: [] };
+    group.papers.push(paper);
+    groups.set(id, group);
+  }
+  for (const group of groups.values()) {
+    group.papers.sort((a, b) => (a.series?.position ?? 0) - (b.series?.position ?? 0));
+  }
+  return [...groups.values()];
+}
 
 export function isIndexablePaper(paper: Paper) {
   return paper.status === "Author Approved" && paper.bibliographyVerified &&
@@ -26,7 +46,7 @@ export function paperPath(paper: Paper) {
   return `/papers/${paper.slug}`;
 }
 
-export function renderPaper(source: string, paper: Paper, origin: string) {
+export function renderPaper(source: string, paper: Paper, origin: string, catalog: readonly Paper[] = []) {
   const indexable = isIndexablePaper(paper);
   const robots = indexable ? "index, follow" : "noindex, nofollow";
   const canonical = new URL(paperPath(paper), origin).href;
@@ -44,6 +64,17 @@ export function renderPaper(source: string, paper: Paper, origin: string) {
   if (paper.releaseStage === "Published" && !paper.publicationDate) {
     throw new Error("Published paper requires its actual publication date");
   }
+  const relations = (paper.relatedDocuments ?? []).flatMap(relation => {
+    const target = catalog.find(entry => entry.id === relation.id);
+    if (!target) throw new Error(`Unknown related document: ${relation.id}`);
+    // Do not announce a future draft as an approved research continuation.
+    return isIndexablePaper(target) ? [{ relation: relation.relationship, target: {
+      "@type": "Article", "@id": `${new URL(paperPath(target), origin).href}#article`,
+      url: new URL(paperPath(target), origin).href, identifier: target.id, headline: target.title,
+    } }] : [];
+  });
+  const foundations = relations.filter(entry => entry.relation === "foundation").map(entry => entry.target);
+  const continuations = relations.filter(entry => entry.relation === "continuation").map(entry => entry.target);
   const data = {
     "@context": "https://schema.org",
     "@type": "Article",
@@ -55,6 +86,12 @@ export function renderPaper(source: string, paper: Paper, origin: string) {
     creativeWorkStatus: `${paper.status} · ${paper.releaseStage}`,
     description: paper.subtitle,
     author: { "@type": "Person", "@id": new URL(paper.author.idPath, origin).href, name: paper.author.name },
+    ...(paper.series ? {
+      isPartOf: { "@type": "CreativeWorkSeries", "@id": new URL(`/papers#${paper.series.id}`, origin).href, name: paper.series.name },
+      position: paper.series.position,
+    } : {}),
+    ...(foundations.length ? { citation: foundations } : {}),
+    ...(continuations.length ? { mentions: continuations } : {}),
     ...(indexable ? { url: canonical, "@id": `${canonical}#article` } : {}),
     ...(paper.releaseStage === "Published" ? { datePublished: paper.publicationDate } : {}),
   };
