@@ -14,7 +14,10 @@ async function loadModule(relativePath) {
   return exports;
 }
 const { papers } = await loadModule("../content/papers.ts");
-const { renderPaper, isIndexablePaper, paperPath } = await loadModule("../lib/paper-publication.ts");
+const { renderPaper, isIndexablePaper, paperPath, groupPapers } = await loadModule("../lib/paper-publication.ts");
+assert(!papers.some(paper => paper.id === "HKI-003"), "HKI-003 is not approved for integration");
+assert.equal(new Set(papers.map(paper => paper.id)).size, papers.length);
+assert.equal(new Set(papers.map(paper => paper.slug)).size, papers.length);
 
 const origin = process.env.PAPERS_VERIFY_URL ?? "http://127.0.0.1:3217";
 const canonicalOrigin = "https://www.payloadjourneylab.com";
@@ -30,7 +33,7 @@ for (const paper of papers) {
   const source = await readFile(new URL(`../${paper.source}`, import.meta.url), "utf8");
   const response = await fetch(origin + paperPath(paper));
   assert.equal(response.status, 200);
-  const expected = renderPaper(source, paper, canonicalOrigin);
+  const expected = renderPaper(source, paper, canonicalOrigin, papers);
   assert.equal(response.headers.get("content-type"), expected.headers["Content-Type"]);
   assert.equal(response.headers.get("x-robots-tag"), expected.headers["X-Robots-Tag"]);
   const html = await response.text();
@@ -42,7 +45,35 @@ for (const paper of papers) {
   assert.equal(schema.version, paper.version);
   assert.equal(schema.creativeWorkStatus, `${paper.status} · ${paper.releaseStage}`);
   assert.equal(schema.datePublished, paper.publicationDate);
+  assert(source.includes(`name="dc.identifier" content="${paper.id}"`));
+  assert(source.includes(`name="dc.date" content="${paper.foundationDate}"`));
+  assert(source.includes(`name="author" content="${paper.author.name}"`));
+  assert(source.includes(`name="version" content="${paper.version}"`));
+  assert(source.includes(`>${paper.title}</h1>`));
+  assert(source.includes(`<html lang="${paper.languageCode}"`));
+  if (paper.conceptualRole) assert(source.includes(`name="conceptual-role" content="${paper.conceptualRole}"`));
   assert(landing.includes(`href="${paperPath(paper)}"`));
+  if (paper.series) {
+    assert.equal(schema.isPartOf["@type"], "CreativeWorkSeries");
+    assert.equal(schema.isPartOf["@id"], `${canonicalOrigin}/papers#${paper.series.id}`);
+    assert.equal(schema.position, paper.series.position);
+    assert(source.includes(`name="series-position" content="${String(paper.series.position).padStart(2, "0")}"`));
+    assert(landing.includes(`id="${paper.series.id}"`));
+  }
+  for (const relation of paper.relatedDocuments ?? []) {
+    const target = papers.find(entry => entry.id === relation.id);
+    assert(target, `Missing related document: ${relation.id}`);
+    assert(source.includes(`href="${paperPath(target)}"`), "Canonical source must contain direct navigation");
+    assert(target.relatedDocuments.some(entry => entry.id === paper.id), "Relationship must be bidirectional");
+    const property = relation.relationship === "foundation" ? "citation" : "mentions";
+    assert(schema[property].some(entry => entry["@id"] === canonicalOrigin + paperPath(target) + "#article"));
+    assert.equal((await fetch(origin + paperPath(target))).status, 200);
+  }
+  if (paper.id === "HKI-002") {
+    assert(source.includes('name="author-approval-date" content="2026-12-03"'));
+    assert(source.includes('name="parent-document" content="HKI-001"'));
+    assert(!source.includes('Revisão autoral pendente'));
+  }
   if (isIndexablePaper(paper)) {
     assert.equal(schema.url, canonicalOrigin + paperPath(paper));
     assert(!/noindex|nofollow/.test(html));
@@ -52,7 +83,7 @@ for (const paper of papers) {
   }
 }
 // Synthetic state fixtures never create public draft routes or document copies.
-const paper = papers[0];
+const paper = { ...papers[0], relatedDocuments: [] };
 const approved = { ...paper, status: "Author Approved", releaseStage: "Release Candidate", bibliographyVerified: true };
 const draft = { ...paper, slug: "unapproved-test", status: "Author Review Pending", releaseStage: "Draft", bibliographyVerified: false };
 const draftSource = '<!doctype html><html><head><meta name="robots" content="noindex, nofollow"></head><body>Draft</body></html>';
@@ -70,6 +101,27 @@ for (const blocked of [
   assert.throws(() => renderPaper(approvedSource, blocked, canonicalOrigin), /indexing mismatch/);
 }
 assert.equal([approved, draft].filter(isIndexablePaper).length, 1);
+// Approval is per document, never inherited from the series or parent.
+for (const held of papers) {
+  const mixed = papers.map(entry => entry.id === held.id ? { ...entry, bibliographyVerified: false } : entry);
+  assert.equal(mixed.filter(isIndexablePaper).length, papers.length - 1);
+  assert(!mixed.filter(isIndexablePaper).some(entry => entry.id === held.id));
+}
+const unrelated = { ...paper, id: "independent-test", series: undefined };
+const groups = groupPapers([...papers].reverse().concat(unrelated));
+assert.equal(groups.length, 2);
+assert.equal(groups[0].papers[0].id, "HKI-001");
+assert.equal(groups[0].papers[1].id, "HKI-002");
+assert.equal(groups[1].papers[0].id, unrelated.id);
+const landingText = landing.replace(/<!--[\s\S]*?-->/g, "");
+const philosophyPosition = landingText.indexOf('HKI-001 — The Philosophy');
+const societyPosition = landingText.indexOf('HKI-002 — The Society');
+assert(philosophyPosition >= 0 && societyPosition > philosophyPosition, "Conceptual sequence must be visible in order");
+const hiddenTargetCatalog = papers.map(entry => entry.id === "HKI-002" ? { ...entry, bibliographyVerified: false } : entry);
+const hkiOneSource = await readFile(new URL(`../${papers[0].source}`, import.meta.url), "utf8");
+const hiddenRelation = renderPaper(hkiOneSource, papers[0], canonicalOrigin, hiddenTargetCatalog);
+assert.equal(JSON.parse(hiddenRelation.html.match(schemaPattern)[1]).mentions, undefined);
+assert.throws(() => renderPaper(hkiOneSource, { ...papers[0], relatedDocuments: [{ id: "missing-document", relationship: "continuation" }] }, canonicalOrigin, papers), /Unknown related document/);
 assert.throws(() => renderPaper(approvedSource, { ...approved, publicationDate: "2026-12-02" }, canonicalOrigin), /actual publication/);
 assert.throws(() => renderPaper(approvedSource, { ...approved, releaseStage: "Published" }, canonicalOrigin), /actual publication date/);
 const published = renderPaper(approvedSource, { ...approved, releaseStage: "Published", publicationDate: "2026-12-02" }, canonicalOrigin);

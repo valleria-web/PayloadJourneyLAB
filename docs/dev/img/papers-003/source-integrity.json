@@ -1,0 +1,49 @@
+[
+  {
+    "id": "HKI-001",
+    "beforeSha256": "98f04f09feca0de5f672f0c33a3e5d4f68896079d2122d788359572017833f8f",
+    "afterSha256": "e9534d4f261d43a73cecd1e0d31ca2b901674f1d062e8f2053ade229d97dedd5",
+    "unchangedSections": [
+      "abstract",
+      "origin",
+      "hypothesis",
+      "gap",
+      "principles",
+      "education",
+      "incorporation",
+      "authority",
+      "economy",
+      "experiment",
+      "limits",
+      "literature",
+      "conclusion",
+      "references",
+      "record"
+    ],
+    "unchangedDiagramBlocks": 3,
+    "stylesUnchanged": true
+  },
+  {
+    "id": "HKI-002",
+    "beforeSha256": "e1b439a35d9f0005a5916fb15628646ca8b69e41755862ac4e632c17cd001188",
+    "afterSha256": "b4c136b91435afbd9741c66f2b2964dcac2653e229cd13b515d280d328754488",
+    "unchangedSections": [
+      "abstract",
+      "premises",
+      "generations",
+      "operation",
+      "daily-life",
+      "institutions",
+      "economy",
+      "science",
+      "politics",
+      "solution",
+      "agenda",
+      "conclusion",
+      "basis"
+    ],
+    "unchangedDiagramBlocks": 5,
+    "stylesUnchanged": true,
+    "trailingWhitespaceRemoved": true
+  }
+]

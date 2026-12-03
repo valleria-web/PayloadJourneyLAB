@@ -11,6 +11,10 @@ last_reviewed: 2026-09-08
 
 # Public Information Architecture v1.0
 
+## HKI series integration — December 3, 2026
+
+PJLAB-PAPERS-003 adds the author-approved HKI-002 at `/papers/the-human-knowledge-incorporation-society-in-practice`. The Papers repository groups the HKI series in conceptual order: HKI-001 — The Philosophy, then HKI-002 — The Society. Both canonical documents provide reciprocal links; Article metadata uses the shared CreativeWorkSeries identity and foundation/continuation references. Both remain local release candidates, with no fabricated publication dates or deployment authorization. HKI-003 remains excluded. See the [integration report](../../../dev/PJLAB-PAPERS-003-hki-002-integration.md).
+
 ## Papers activation — December 2, 2026
 
 PJLAB-PAPERS-002 update: the author approved HKI-001 and the bibliographic corrections. Its local release candidate now uses the `/papers/the-human-knowledge-incorporation-society` canonical URL, indexable metadata and sitemap inclusion. A shared policy keeps future drafts noindex and excluded. Actual publication date remains unset until publication; deployment still requires separate technical authorization. See the [release preparation report](../../../dev/PJLAB-PAPERS-002-release-preparation.md). The ticket 001 paragraph below records the earlier draft state.

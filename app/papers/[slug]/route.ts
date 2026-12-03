@@ -17,6 +17,6 @@ export async function GET(_request: Request, { params }: { params: { slug: strin
   const paper = papers.find(entry => entry.slug === params.slug);
   if (!paper) return new Response("Not found", { status: 404 });
   const source = await readFile(path.join(process.cwd(), paper.source), "utf8");
-  const { html, headers } = renderPaper(source, paper, siteConfig.origin);
+  const { html, headers } = renderPaper(source, paper, siteConfig.origin, papers);
   return new Response(html, { headers });
 }

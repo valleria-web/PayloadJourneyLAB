@@ -1,0 +1,66 @@
+[
+  {
+    "width": 1440,
+    "id": "HKI-001",
+    "overflow": false,
+    "sections": 15,
+    "internalAnchors": "passed",
+    "relationshipKeyboardNavigation": "passed"
+  },
+  {
+    "width": 1440,
+    "id": "HKI-002",
+    "overflow": false,
+    "sections": 14,
+    "internalAnchors": "passed",
+    "relationshipKeyboardNavigation": "passed"
+  },
+  {
+    "width": 1024,
+    "id": "HKI-001",
+    "overflow": false,
+    "sections": 15,
+    "internalAnchors": "passed",
+    "relationshipKeyboardNavigation": "passed"
+  },
+  {
+    "width": 1024,
+    "id": "HKI-002",
+    "overflow": false,
+    "sections": 14,
+    "internalAnchors": "passed",
+    "relationshipKeyboardNavigation": "passed"
+  },
+  {
+    "width": 390,
+    "id": "HKI-001",
+    "overflow": false,
+    "sections": 15,
+    "internalAnchors": "passed",
+    "relationshipKeyboardNavigation": "passed"
+  },
+  {
+    "width": 390,
+    "id": "HKI-002",
+    "overflow": false,
+    "sections": 14,
+    "internalAnchors": "passed",
+    "relationshipKeyboardNavigation": "passed"
+  },
+  {
+    "width": 320,
+    "id": "HKI-001",
+    "overflow": false,
+    "sections": 15,
+    "internalAnchors": "passed",
+    "relationshipKeyboardNavigation": "passed"
+  },
+  {
+    "width": 320,
+    "id": "HKI-002",
+    "overflow": false,
+    "sections": 14,
+    "internalAnchors": "passed",
+    "relationshipKeyboardNavigation": "passed"
+  }
+]
