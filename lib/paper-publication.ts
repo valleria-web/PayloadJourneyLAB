@@ -9,7 +9,7 @@ export type Paper = {
   version: string;
   language: string;
   languageCode: string;
-  author: { name: string; idPath: string };
+  author: { name: string; idPath: string; type?: "Person" | "Organization" };
   status: "Author Review Pending" | "Author Approved";
   bibliographyVerified: boolean;
   releaseStage: "Draft" | "Release Candidate" | "Published";
@@ -85,7 +85,7 @@ export function renderPaper(source: string, paper: Paper, origin: string, catalo
     version: paper.version,
     creativeWorkStatus: `${paper.status} · ${paper.releaseStage}`,
     description: paper.subtitle,
-    author: { "@type": "Person", "@id": new URL(paper.author.idPath, origin).href, name: paper.author.name },
+    author: { "@type": paper.author.type ?? "Person", "@id": new URL(paper.author.idPath, origin).href, name: paper.author.name },
     ...(paper.series ? {
       isPartOf: { "@type": "CreativeWorkSeries", "@id": new URL(`/papers#${paper.series.id}`, origin).href, name: paper.series.name },
       position: paper.series.position,

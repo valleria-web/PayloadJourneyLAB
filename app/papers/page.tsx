@@ -23,6 +23,7 @@ export default function PapersPage() {
         <p className="text-sm font-semibold text-accent">{route.eyebrow}</p>
         <h1 id="papers-title" className="mt-4 text-4xl font-bold text-ink sm:text-5xl">{route.title}</h1>
         <p className="mt-5 max-w-3xl text-lg leading-8 text-graphite">{route.description}</p>
+        <p className="mt-5 text-sm text-graphite"><a className="underline" href="/papers/hki/research-references">HKI — Research References &amp; Contemporary Evidence</a> · Review Pending</p>
         <div className="mt-10 grid gap-6">
           {groupPapers(papers).map(group => <section key={group.id} id={group.id} aria-labelledby={`${group.id}-title`} className="scroll-mt-24">
             <h2 id={`${group.id}-title`} className="mb-6 text-2xl font-semibold text-ink">{group.title}</h2>
