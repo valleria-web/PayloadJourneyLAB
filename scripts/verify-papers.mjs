@@ -15,7 +15,7 @@ async function loadModule(relativePath) {
 }
 const { papers } = await loadModule("../content/papers.ts");
 const { renderPaper, isIndexablePaper, paperPath, groupPapers } = await loadModule("../lib/paper-publication.ts");
-assert(!papers.some(paper => paper.id === "HKI-003"), "HKI-003 is not approved for integration");
+assert(papers.some(paper => paper.id === "HKI-003" && paper.version === "0.2" && paper.authorApprovalDate === "2026-12-06"));
 assert.equal(new Set(papers.map(paper => paper.id)).size, papers.length);
 assert.equal(new Set(papers.map(paper => paper.slug)).size, papers.length);
 
@@ -74,6 +74,14 @@ for (const paper of papers) {
     assert(source.includes('name="parent-document" content="HKI-001"'));
     assert(!source.includes('Revisão autoral pendente'));
   }
+  if (paper.id === "HKI-003") {
+    assert(source.includes('Knowledge Incorporation Semester — KIS'));
+    assert(source.includes('name="dcterms.modified" content="2026-12-03"'));
+    assert(source.includes('0.2 · 03.12.2026'));
+    assert(source.includes('name="author-approval-date" content="2026-12-06"'));
+    assert(!source.includes('Human Knowledge Integration'));
+    assert(!source.includes('Revised Conceptual Draft / Author Review Pending'));
+  }
   if (isIndexablePaper(paper)) {
     assert.equal(schema.url, canonicalOrigin + paperPath(paper));
     assert(!/noindex|nofollow/.test(html));
@@ -112,15 +120,17 @@ const groups = groupPapers([...papers].reverse().concat(unrelated));
 assert.equal(groups.length, 2);
 assert.equal(groups[0].papers[0].id, "HKI-001");
 assert.equal(groups[0].papers[1].id, "HKI-002");
+assert.equal(groups[0].papers[2].id, "HKI-003");
 assert.equal(groups[1].papers[0].id, unrelated.id);
 const landingText = landing.replace(/<!--[\s\S]*?-->/g, "");
 const philosophyPosition = landingText.indexOf('HKI-001 — The Philosophy');
 const societyPosition = landingText.indexOf('HKI-002 — The Society');
 assert(philosophyPosition >= 0 && societyPosition > philosophyPosition, "Conceptual sequence must be visible in order");
+assert(landingText.indexOf('HKI-003 — The Transition') > societyPosition);
 const hiddenTargetCatalog = papers.map(entry => entry.id === "HKI-002" ? { ...entry, bibliographyVerified: false } : entry);
 const hkiOneSource = await readFile(new URL(`../${papers[0].source}`, import.meta.url), "utf8");
 const hiddenRelation = renderPaper(hkiOneSource, papers[0], canonicalOrigin, hiddenTargetCatalog);
-assert.equal(JSON.parse(hiddenRelation.html.match(schemaPattern)[1]).mentions, undefined);
+assert.deepEqual(JSON.parse(hiddenRelation.html.match(schemaPattern)[1]).mentions.map(entry => entry.identifier), ['HKI-003']);
 assert.throws(() => renderPaper(hkiOneSource, { ...papers[0], relatedDocuments: [{ id: "missing-document", relationship: "continuation" }] }, canonicalOrigin, papers), /Unknown related document/);
 assert.throws(() => renderPaper(approvedSource, { ...approved, publicationDate: "2026-12-02" }, canonicalOrigin), /actual publication/);
 assert.throws(() => renderPaper(approvedSource, { ...approved, releaseStage: "Published" }, canonicalOrigin), /actual publication date/);
