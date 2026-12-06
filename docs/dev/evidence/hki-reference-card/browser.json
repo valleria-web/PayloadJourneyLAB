@@ -1,0 +1,23 @@
+[
+  {
+    "width": 1440,
+    "order": "passed",
+    "singleCTA": "passed",
+    "keyboardNavigation": "passed",
+    "overflow": false
+  },
+  {
+    "width": 390,
+    "order": "passed",
+    "singleCTA": "passed",
+    "keyboardNavigation": "passed",
+    "overflow": false
+  },
+  {
+    "width": 320,
+    "order": "passed",
+    "singleCTA": "passed",
+    "keyboardNavigation": "passed",
+    "overflow": false
+  }
+]
