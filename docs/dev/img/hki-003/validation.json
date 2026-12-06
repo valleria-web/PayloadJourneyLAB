@@ -1,0 +1,74 @@
+[
+  {
+    "width": 1440,
+    "id": "HKI-001",
+    "journey": "passed",
+    "anchors": "passed",
+    "overflow": false,
+    "keyboardNavigation": "passed"
+  },
+  {
+    "width": 1440,
+    "id": "HKI-002",
+    "journey": "passed",
+    "anchors": "passed",
+    "overflow": false,
+    "keyboardNavigation": "passed"
+  },
+  {
+    "width": 1440,
+    "id": "HKI-003",
+    "journey": "passed",
+    "anchors": "passed",
+    "overflow": false,
+    "keyboardNavigation": "passed"
+  },
+  {
+    "width": 390,
+    "id": "HKI-001",
+    "journey": "passed",
+    "anchors": "passed",
+    "overflow": false,
+    "keyboardNavigation": "passed"
+  },
+  {
+    "width": 390,
+    "id": "HKI-002",
+    "journey": "passed",
+    "anchors": "passed",
+    "overflow": false,
+    "keyboardNavigation": "passed"
+  },
+  {
+    "width": 390,
+    "id": "HKI-003",
+    "journey": "passed",
+    "anchors": "passed",
+    "overflow": false,
+    "keyboardNavigation": "passed"
+  },
+  {
+    "width": 320,
+    "id": "HKI-001",
+    "journey": "passed",
+    "anchors": "passed",
+    "overflow": false,
+    "keyboardNavigation": "passed"
+  },
+  {
+    "width": 320,
+    "id": "HKI-002",
+    "journey": "passed",
+    "anchors": "passed",
+    "overflow": false,
+    "keyboardNavigation": "passed"
+  },
+  {
+    "width": 320,
+    "id": "HKI-003",
+    "journey": "passed",
+    "anchors": "passed",
+    "overflow": false,
+    "keyboardNavigation": "passed"
+  }
+]
