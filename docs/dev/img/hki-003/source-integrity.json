@@ -1,0 +1,71 @@
+[
+  {
+    "file": "docs/research/hki/the-human-knowledge-incorporation-society.html",
+    "before": "cce1bd7b21ad58bb18ce044ad92650bd4deb823af0d44250ad9189c2fc0eebca",
+    "after": "c79787fb9a56f3e4e16fa9624c0ceb9f4a28a1669f703dc23235f5b4ce6fffe2",
+    "unchangedSections": [
+      "abstract",
+      "origin",
+      "hypothesis",
+      "gap",
+      "principles",
+      "education",
+      "incorporation",
+      "authority",
+      "economy",
+      "experiment",
+      "limits",
+      "literature",
+      "conclusion",
+      "references"
+    ],
+    "stylesAndSVG": "unchanged"
+  },
+  {
+    "file": "docs/research/hki/the-human-knowledge-incorporation-society-in-practice.html",
+    "before": "4e09069cb46b2a6745e34a4694894cfd8689997e530a3974fa09a6a5d69d2fca",
+    "after": "ff589c5fbc5c304c9f97bade1ca96359693c681f80e9b1c306f01a8904e1b8b3",
+    "unchangedSections": [
+      "abstract",
+      "premises",
+      "generations",
+      "operation",
+      "daily-life",
+      "institutions",
+      "economy",
+      "science",
+      "politics",
+      "solution",
+      "agenda",
+      "conclusion",
+      "basis"
+    ],
+    "stylesAndSVG": "unchanged"
+  },
+  {
+    "file": "docs/research/hki/building-the-human-knowledge-incorporation-society.html",
+    "before": "ada7e7719465506238e18ce6efdb5a238f64be264d8827888e7d47f3aa67854a",
+    "after": "422116625cb0e903f041f9402f63330db02de39a8cd5b3db359e5837eddea1ad",
+    "unchangedSections": [
+      "abstract",
+      "architecture",
+      "education",
+      "economics",
+      "governance",
+      "epistemology",
+      "technology",
+      "human-development",
+      "collaboration",
+      "transition",
+      "mission",
+      "pilot",
+      "rubric",
+      "funding",
+      "roadmap",
+      "authorship",
+      "conclusion",
+      "basis"
+    ],
+    "stylesAndSVG": "unchanged"
+  }
+]

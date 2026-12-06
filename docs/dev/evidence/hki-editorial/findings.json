@@ -1,0 +1,285 @@
+{
+  "date": "2026-12-04",
+  "findings": [
+    {
+      "file": "content/papers.ts",
+      "line": 5,
+      "offset": 127,
+      "term": "Human Knowledge Integration",
+      "context": "const papers = [{\n  id: \"HKI-001\",\n  series: { id: \"hki\", name: \"Human Knowledge Integration — HKI\", position: 1 },\n  conceptualRole: \"The Philosophy\",\n  guidingQuestion: \"Why s",
+      "classification": "Institutional terminology — standardize"
+    },
+    {
+      "file": "content/papers.ts",
+      "line": 15,
+      "offset": 752,
+      "term": "Human Knowledge Integration",
+      "context": "rk of the future?\",\n  type: \"Foundational Essay\",\n  initiative: \"Human Knowledge Integration (HKI)\",\n  foundationDate: \"2026-12-02\",\n  version: \"0.1\",\n  language: \"Portuguese (B",
+      "classification": "Institutional terminology — standardize"
+    },
+    {
+      "file": "content/papers.ts",
+      "line": 31,
+      "offset": 1480,
+      "term": "Human Knowledge Integration",
+      "context": "gence.\",\n  type: \"Conceptual Society Simulation\",\n  initiative: \"Human Knowledge Integration (HKI)\",\n  series: { id: \"hki\", name: \"Human Knowledge Integration — HKI\", position: ",
+      "classification": "Institutional terminology — standardize"
+    },
+    {
+      "file": "content/papers.ts",
+      "line": 32,
+      "offset": 1546,
+      "term": "Human Knowledge Integration",
+      "context": "uman Knowledge Integration (HKI)\",\n  series: { id: \"hki\", name: \"Human Knowledge Integration — HKI\", position: 2 },\n  conceptualRole: \"The Society\",\n  guidingQuestion: \"How coul",
+      "classification": "Institutional terminology — standardize"
+    },
+    {
+      "file": "docs/dev/prompts/PJLAB-PAPERS-001 — Activate Papers Repository.md",
+      "line": 5,
+      "offset": 176,
+      "term": "Human Knowledge Integration",
+      "context": "ual and research documentation through a new initiative called **Human Knowledge Integration (HKI)**.\r\n\r\nIts first foundational document has been created and is expected at:\r\n\r\n",
+      "classification": "Historical reference — preserve"
+    },
+    {
+      "file": "docs/dev/prompts/PJLAB-PAPERS-001 — Activate Papers Repository.md",
+      "line": 67,
+      "offset": 2175,
+      "term": "Human Knowledge Integration",
+      "context": "ID:** HKI-001\r\n\r\n**Type:** Foundational Essay\r\n\r\n**Initiative:** Human Knowledge Integration (HKI)\r\n\r\n**Foundation Date:** December 2, 2026\r\n\r\n**Version:** 0.1\r\n\r\n**Language:** ",
+      "classification": "Historical reference — preserve"
+    },
+    {
+      "file": "docs/dev/prompts/PJLAB-PAPERS-003 — HKI-002 Integration & Semantic Document Relationship.md",
+      "line": 15,
+      "offset": 598,
+      "term": "Human Knowledge Integration",
+      "context": "ntic relationship with HKI-001, the foundational document of the Human Knowledge Integration initiative.\r\n\r\nReuse the architecture implemented through PJLAB-PAPERS-001 and any s",
+      "classification": "Historical reference — preserve"
+    },
+    {
+      "file": "docs/dev/prompts/PJLAB-PAPERS-003 — HKI-002 Integration & Semantic Document Relationship.md",
+      "line": 56,
+      "offset": 1877,
+      "term": "Human Knowledge Integration",
+      "context": "governance in the age of artificial intelligence.\r\n- **Series:** Human Knowledge Integration — HKI\r\n- **Series position:** 02\r\n- **Document type:** Conceptual Society Simulation",
+      "classification": "Historical reference — preserve"
+    },
+    {
+      "file": "docs/dev/prompts/PJLAB-PAPERS-003 — HKI-002 Integration & Semantic Document Relationship.md",
+      "line": 95,
+      "offset": 2949,
+      "term": "Human Knowledge Integration",
+      "context": "ncorporation Society\r\n\r\nExplore the philosophical foundations of Human Knowledge Integration.\r\n\r\nBoth references must link directly to their respective canonical public endpoint",
+      "classification": "Historical reference — preserve"
+    },
+    {
+      "file": "docs/dev/prompts/PJLAB-PAPERS-003 — HKI-002 Integration & Semantic Document Relationship.md",
+      "line": 107,
+      "offset": 3451,
+      "term": "Human Knowledge Integration",
+      "context": "\r\n\r\nUpdate `/papers` to accommodate both publications within the Human Knowledge Integration research series.\r\n\r\nPresent the documents in their conceptual sequence:\r\n\r\n**HKI-001",
+      "classification": "Historical reference — preserve"
+    },
+    {
+      "file": "docs/research/README.md",
+      "line": 15,
+      "offset": 323,
+      "term": "Human Knowledge Integration",
+      "context": "eriments that are explicitly classified as research outputs.\n\n## Human Knowledge Integration (HKI)\n\n- [HKI-001 — The Human Knowledge Incorporation Society](hki/the-human-knowled",
+      "classification": "Institutional terminology — standardize"
+    },
+    {
+      "file": "docs/research/hki/building-the-human-knowledge-incorporation-society.html",
+      "line": 6,
+      "offset": 9004,
+      "term": "Human Knowledge Integration",
+      "context": "storming / revisão pendente</strong></div><div>Iniciativa<strong>Human Knowledge Integration</strong></div></div></div><svg aria-labelledby=\"hero-title hero-desc\" class=\"heroart",
+      "classification": "Institutional terminology — standardize"
+    },
+    {
+      "file": "docs/research/hki/building-the-human-knowledge-incorporation-society.html",
+      "line": 6,
+      "offset": 38750,
+      "term": "Human Knowledge Integration",
+      "context": "y><tr><td>ID</td><td>HKI-003</td></tr><tr><td>Iniciativa</td><td>Human Knowledge Integration (HKI)</td></tr><tr><td>Tipo</td><td>Implementation Research Agenda · Conceptual Prop",
+      "classification": "Institutional terminology — standardize"
+    },
+    {
+      "file": "docs/research/hki/building-the-human-knowledge-incorporation-society.html",
+      "line": 6,
+      "offset": 40078,
+      "term": "Human Knowledge Integration",
+      "context": "rticle></div></main><footer class=\"footer\">Payload Journey LAB · Human Knowledge Integration · HKI-003 · 2026<br>Human direction · AI collaboration · Experimental validation</fo",
+      "classification": "Institutional terminology — standardize"
+    },
+    {
+      "file": "docs/research/hki/the-human-knowledge-incorporation-society-in-practice.html",
+      "line": 11,
+      "offset": 988,
+      "term": "Human Knowledge Integration",
+      "context": "ate\" content=\"2026-12-03\">\n<meta name=\"research-series\" content=\"Human Knowledge Integration — HKI\">\n<meta name=\"series-position\" content=\"02\">\n<meta name=\"conceptual-role\" cont",
+      "classification": "Institutional terminology — standardize"
+    },
+    {
+      "file": "docs/research/hki/the-human-knowledge-incorporation-society-in-practice.html",
+      "line": 28,
+      "offset": 10306,
+      "term": "Human Knowledge Integration",
+      "context": "pproved · Release Candidate</strong></div><div>Iniciativa<strong>Human Knowledge Integration</strong></div></div></div><svg aria-labelledby=\"hero-title hero-desc\" class=\"heroart",
+      "classification": "Institutional terminology — standardize"
+    },
+    {
+      "file": "docs/research/hki/the-human-knowledge-incorporation-society-in-practice.html",
+      "line": 28,
+      "offset": 19640,
+      "term": "Collective Knowledge Integration",
+      "context": "lass=\"arrow\" aria-hidden=\"true\">↓</div><div class=\"node pink\"><b>Collective Knowledge Integration</b>Documentação, transmissão e novas perguntas.</div></div><figcaption>Figura 1. Cic",
+      "classification": "Technical concept — preserve"
+    },
+    {
+      "file": "docs/research/hki/the-human-knowledge-incorporation-society-in-practice.html",
+      "line": 28,
+      "offset": 22329,
+      "term": "Human Knowledge Integration",
+      "context": "w\" aria-hidden=\"true\">↓</div><div class=\"centerline\">Education · Human Knowledge Integration<br>Desenvolvimento das capacidades humanas</div><figcaption>Figura 2. Arquitetura in",
+      "classification": "Institutional terminology — standardize"
+    },
+    {
+      "file": "docs/research/hki/the-human-knowledge-incorporation-society-in-practice.html",
+      "line": 28,
+      "offset": 35922,
+      "term": "Human Knowledge Integration",
+      "context": "</th><td>HKI-002</td></tr><tr><th scope=\"row\">Iniciativa</th><td>Human Knowledge Integration (HKI)</td></tr><tr><th scope=\"row\">Tipo</th><td>Conceptual Society Simulation</td></",
+      "classification": "Institutional terminology — standardize"
+    },
+    {
+      "file": "docs/research/hki/the-human-knowledge-incorporation-society-in-practice.html",
+      "line": 28,
+      "offset": 36793,
+      "term": "Human Knowledge Integration",
+      "context": "me></td></tr><tr><th scope=\"row\">Série / posição / papel</th><td>Human Knowledge Integration — HKI / 02 / The Society</td></tr><tr><th scope=\"row\">Documento fundador</th><td>HKI",
+      "classification": "Institutional terminology — standardize"
+    },
+    {
+      "file": "docs/research/hki/the-human-knowledge-incorporation-society-in-practice.html",
+      "line": 28,
+      "offset": 38238,
+      "term": "Human Knowledge Integration",
+      "context": "ation Society</a></p><p>Explore the philosophical foundations of Human Knowledge Integration.</p></aside></main><footer class=\"footer\">Payload Journey LAB · Human Knowledge Inte",
+      "classification": "Institutional terminology — standardize"
+    },
+    {
+      "file": "docs/research/hki/the-human-knowledge-incorporation-society-in-practice.html",
+      "line": 28,
+      "offset": 38330,
+      "term": "Human Knowledge Integration",
+      "context": ".</p></aside></main><footer class=\"footer\">Payload Journey LAB · Human Knowledge Integration · HKI-002 · 2026<br>Human direction · AI collaboration · Experimental validation</fo",
+      "classification": "Institutional terminology — standardize"
+    },
+    {
+      "file": "docs/research/hki/the-human-knowledge-incorporation-society.html",
+      "line": 7,
+      "offset": 280,
+      "term": "Human Knowledge Integration",
+      "context": "</title>\n<meta name=\"description\" content=\"Ensaio fundacional da Human Knowledge Integration (HKI): aprendizagem remunerada, autonomia intelectual e incorporação humana do conhe",
+      "classification": "Institutional terminology — standardize"
+    },
+    {
+      "file": "docs/research/hki/the-human-knowledge-incorporation-society.html",
+      "line": 31,
+      "offset": 6830,
+      "term": "Human Knowledge Integration",
+      "context": "l-behavior:auto}}\n</style>\n<meta name=\"research-series\" content=\"Human Knowledge Integration — HKI\">\n<meta name=\"series-position\" content=\"01\">\n<meta name=\"conceptual-role\" cont",
+      "classification": "Institutional terminology — standardize"
+    },
+    {
+      "file": "docs/research/hki/the-human-knowledge-incorporation-society.html",
+      "line": 42,
+      "offset": 7847,
+      "term": "Human Knowledge Integration",
+      "context": "ra · Candidato a lançamento</strong></div><div>Iniciativa<strong>Human Knowledge Integration</strong></div></div></div>\n<svg class=\"heroart\" viewBox=\"0 0 360 330\" role=\"img\" ari",
+      "classification": "Institutional terminology — standardize"
+    },
+    {
+      "file": "docs/research/hki/the-human-knowledge-incorporation-society.html",
+      "line": 48,
+      "offset": 11272,
+      "term": "Human Knowledge Integration",
+      "context": " atividade de valor público, inclusive remunerável. A iniciativa Human Knowledge Integration (HKI) investiga as condições educacionais, econômicas, técnicas e éticas que tornari",
+      "classification": "Institutional terminology — standardize"
+    },
+    {
+      "file": "docs/research/hki/the-human-knowledge-incorporation-society.html",
+      "line": 51,
+      "offset": 14080,
+      "term": "Human Understanding Gap",
+      "context": "mação.</p></section>\n<section id=\"gap\"><span class=\"kicker\">03 / Human Understanding Gap</span><h2>Conhecimento disponível não é conhecimento incorporado</h2><p>Uma civiliza",
+      "classification": "Technical concept — preserve"
+    },
+    {
+      "file": "docs/research/hki/the-human-knowledge-incorporation-society.html",
+      "line": 51,
+      "offset": 14339,
+      "term": "Human Understanding Gap",
+      "context": "ndam as razões dessas respostas. Chamamos provisoriamente de <em>Human Understanding Gap</em> a diferença entre a complexidade de um conjunto de artefatos, métodos ou result",
+      "classification": "Technical concept — preserve"
+    },
+    {
+      "file": "docs/research/hki/the-human-knowledge-incorporation-society.html",
+      "line": 57,
+      "offset": 26591,
+      "term": "human knowledge acquisition",
+      "context": "ext x=\"285\" y=\"139\" fill=\"#176c63\" font-weight=\"650\">Evidence of human knowledge acquisition</text><text x=\"285\" y=\"156\" fill=\"#526177\" font-size=\"11\">Resultado a testar, não re",
+      "classification": "Technical concept — preserve"
+    },
+    {
+      "file": "docs/research/hki/the-human-knowledge-incorporation-society.html",
+      "line": 62,
+      "offset": 34332,
+      "term": "Human Knowledge Integration",
+      "context": "</th><td>HKI-001</td></tr><tr><th scope=\"row\">Iniciativa</th><td>Human Knowledge Integration (HKI)</td></tr><tr><th scope=\"row\">Título</th><td>The Human Knowledge Incorporation ",
+      "classification": "Institutional terminology — standardize"
+    },
+    {
+      "file": "docs/research/hki/the-human-knowledge-incorporation-society.html",
+      "line": 64,
+      "offset": 36457,
+      "term": "Human Knowledge Integration",
+      "context": "</p></aside></main>\n<footer class=\"footer\">Payload Journey LAB · Human Knowledge Integration · HKI-001 · 2026<br>Human direction · AI collaboration · Experimental validation</fo",
+      "classification": "Institutional terminology — standardize"
+    }
+  ],
+  "integrity": [
+    {
+      "file": "docs/research/hki/building-the-human-knowledge-incorporation-society.html",
+      "unchanged": [
+        "CSS",
+        "SVG diagrams",
+        "URLs and anchors",
+        "robots directives",
+        "all text except reviewed institutional substitutions and editorial note"
+      ]
+    },
+    {
+      "file": "docs/research/hki/the-human-knowledge-incorporation-society-in-practice.html",
+      "unchanged": [
+        "CSS",
+        "SVG diagrams",
+        "URLs and anchors",
+        "robots directives",
+        "all text except reviewed institutional substitutions and editorial note"
+      ]
+    },
+    {
+      "file": "docs/research/hki/the-human-knowledge-incorporation-society.html",
+      "unchanged": [
+        "CSS",
+        "SVG diagrams",
+        "URLs and anchors",
+        "robots directives",
+        "all text except reviewed institutional substitutions and editorial note"
+      ]
+    }
+  ]
+}
