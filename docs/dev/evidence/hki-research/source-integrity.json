@@ -1,0 +1,20 @@
+[
+  {
+    "file": "docs/research/hki/the-human-knowledge-incorporation-society.html",
+    "before": "c79787fb9a56f3e4e16fa9624c0ceb9f4a28a1669f703dc23235f5b4ce6fffe2",
+    "after": "836427236d053b334101a405eb2082474345be7e173245b927033adc0ba56143",
+    "preservation": "Removing the three documented additive insertions reproduces the complete prior source byte-for-byte."
+  },
+  {
+    "file": "docs/research/hki/the-human-knowledge-incorporation-society-in-practice.html",
+    "before": "ff589c5fbc5c304c9f97bade1ca96359693c681f80e9b1c306f01a8904e1b8b3",
+    "after": "61bdd9596faade8bf53a2e34dc042eb8b102fb815103111f1302775d40758b81",
+    "preservation": "Removing the three documented additive insertions reproduces the complete prior source byte-for-byte."
+  },
+  {
+    "file": "docs/research/hki/building-the-human-knowledge-incorporation-society.html",
+    "before": "422116625cb0e903f041f9402f63330db02de39a8cd5b3db359e5837eddea1ad",
+    "after": "8996608c6b167a0f044fa931e7558a9065866e1284f0625e273ed9913a3fcb5e",
+    "preservation": "Removing the three documented additive insertions reproduces the complete prior source byte-for-byte."
+  }
+]

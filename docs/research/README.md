@@ -26,6 +26,8 @@ This directory is the home for current papers, technical reports and experiments
 
 Historical reports remain in [`archive/`](../archive/README.md); operational audits remain in [`operations/`](../operations/README.md).
 
-[HKI-003 publication integration report](../dev/HKI-003-publication-integration.md): version 0.2 preserves KIS and the December 3 conceptual revision. All three approved candidates follow the existing indexing policy; production deployment requires separate operational authorization.
+[HKI-003 publication integration report](../dev/prompts/HKI-003-publication-integration.md): version 0.2 preserves KIS and the December 3 conceptual revision. All three approved candidates follow the existing indexing policy; production deployment requires separate operational authorization.
 
-Editorial history · December 4, 2026: institutional terminology standardized to Human Knowledge Incorporation (HKI); publication states unchanged. [Editorial review — Review Pending](../dev/HKI-editorial-consistency-review.md).
+Editorial history · December 4, 2026: institutional terminology standardized to Human Knowledge Incorporation (HKI); publication states unchanged. [Editorial review — Review Pending](../dev/prompts/HKI-editorial-consistency-review.md).
+
+December 6, 2026: [HKI — Research References & Contemporary Evidence](hki/research-references.html) adds classified sources and limitations, available at `/papers/hki/research-references`. **Review Pending**: the index is unindexed and outside the sitemap; the trilogy retains its existing publication states. The additions to each paper are marked as a separate review-pending documentary supplement. [Research evidence integration report](../dev/HKI-research-evidence-integration.md).

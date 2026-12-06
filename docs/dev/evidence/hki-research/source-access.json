@@ -1,0 +1,81 @@
+[
+  {
+    "id": "REF-SCI-001",
+    "url": "https://institute.deepmind.com/essays/bending-the-curve-of-discovery-ai-in-science-today-and-tomorrow/",
+    "accessDate": "2026-12-06",
+    "status": "Accessed through web research tool",
+    "locator": "Cabeçalho; seções How AI is being used in science today e The friction points."
+  },
+  {
+    "id": "REF-SCI-001-A",
+    "url": "https://ai.google/static/documents/AI-in-Science.pdf",
+    "accessDate": "2026-12-06",
+    "status": "Accessed through web research tool",
+    "locator": "PDF pp. 1, 7–8, 26–29; seções 2.2.3 e 6.1."
+  },
+  {
+    "id": "REF-SCI-002",
+    "url": "https://deepmind.google/public-policy/conjecture-machines-ai-agents-and-the-new-validation-bottleneck-in-science/",
+    "accessDate": "2026-12-06",
+    "status": "Accessed through web research tool",
+    "locator": "Introdução; Implications for policymakers; prioridade 3, experimental infrastructure."
+  },
+  {
+    "id": "REF-ECO-001",
+    "url": "https://x.com/elonmusk/status/2044990537145753894",
+    "additionalURL": "https://www.businessinsider.com/elon-musk-universal-high-income-government-checks-ai-job-losses-2026-4",
+    "accessDate": "2026-12-06",
+    "status": "Original indisponível nesta consulta (X e Twitter); reportagem acessível. Não verificado diretamente na origem.",
+    "locator": "Business Insider, 17/04/2026, link para a postagem; fonte secundária identificada."
+  },
+  {
+    "id": "REF-ECO-001-A",
+    "url": "https://www.weforum.org/podcasts/meet-the-leader/conversation-with-elon-musk-davos-2026",
+    "accessDate": "2026-12-06",
+    "status": "Accessed through web research tool",
+    "locator": "Transcrição: perguntas sobre implantação de humanoides e horizonte de 10 ou 20 anos."
+  },
+  {
+    "id": "REF-ECO-002",
+    "url": "https://ir.spacex.com/updates/releases-details/2026/SpaceX-to-Invest-in-the-Next-Generation-of-Americans-2026-r_LYQ5cH94/default.aspx",
+    "accessDate": "2026-12-06",
+    "status": "Accessed through web research tool",
+    "locator": "Parágrafo inicial e Forward-Looking Statements."
+  },
+  {
+    "id": "REF-ECO-003",
+    "url": "https://www.anthropic.com/news/public-benefit-fund",
+    "accessDate": "2026-12-06",
+    "status": "Accessed through web research tool",
+    "locator": "Anúncio, parágrafos sobre estrutura LLC e usos possíveis."
+  },
+  {
+    "id": "REF-ECO-003-A",
+    "url": "https://www.sec.gov/Archives/edgar/data/2130357/000162828026072953/anthropicpbc-fwpauswrapcap.htm",
+    "accessDate": "2026-12-06",
+    "status": "Accessed through web research tool",
+    "locator": "Prospecto australiano, pp. 11–12; Initial Public Benefit Issuance e Public Benefit Issuances."
+  },
+  {
+    "id": "REF-ECO-004",
+    "url": "https://openai.com/index/industrial-policy-for-the-intelligence-age/",
+    "additionalURL": "https://cdn.openai.com/pdf/561e7512-253e-424b-9734-ef4098440601/Industrial%20Policy%20for%20the%20Intelligence%20Age.pdf",
+    "accessDate": "2026-12-06",
+    "status": "Accessed through web research tool",
+    "locator": "Página: atualização e piloto; PDF pp. 5–7, Public Wealth Fund e safety nets."
+  },
+  {
+    "id": "REF-CRIT-001",
+    "url": "https://metr.org/blog/2025-07-10-early-2025-ai-experienced-os-dev-study/",
+    "accessDate": "2026-12-06",
+    "status": "Accessed through web research tool",
+    "locator": "Resumo e Methodology."
+  },
+  {
+    "id": "REF-CRIT-002",
+    "url": "https://metr.org/blog/2026-02-24-uplift-update/",
+    "accessDate": "2026-12-06",
+    "status": "Accessed through web research tool",
+    "locator": "Resumo e Wider adoption of AI has made it more difficult to measure task-level productivity."
+  }
+]
