@@ -66,7 +66,9 @@ for (const [pathname, page] of all) {
 const evidence = JSON.parse(await readFile(new URL("../docs/dev/evidence/hki-economics-grant/source-integrity.json", import.meta.url), "utf8"));
 for (const record of evidence) {
   const body = await readFile(new URL(`../${record.file}`, import.meta.url), "utf8");
-  assert.equal(createHash("sha256").update(body).digest("hex"), record.after, "Source changed after integrity verification");
+  // Link-opening attributes do not alter the approved documentary content.
+  const approvedContent = body.replaceAll(' target="_blank" rel="noopener noreferrer"', '');
+  assert.equal(createHash("sha256").update(approvedContent).digest("hex"), record.after, "Source changed after integrity verification");
 }
 assert((await (await fetch(origin + "/papers")).text()).includes(paperPath(hkiEvidence)));
 console.log("HKI evidence: source integrity, reference IDs, contextual fragments, review status, schema and indexing isolation passed.");

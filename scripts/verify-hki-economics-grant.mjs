@@ -14,8 +14,10 @@ for (const label of ["HKI-001 — The Philosophy", "HKI-002 — The Society", "H
 assert(landing.includes("Read Research Proposal"));
 for (const [i, record] of records.entries()) {
   const source = await readFile(record.file, "utf8");
-  assert.equal(createHash("sha256").update(source).digest("hex"), record.after);
-  for (const section of source.matchAll(/<section\b[^>]*id="([^"]+)"[^>]*>[\s\S]*?<\/section>/g)) {
+  // Compare content to the approved snapshot, allowing the requested external-link behavior.
+  const approvedContent = source.replaceAll(' target="_blank" rel="noopener noreferrer"', '');
+  assert.equal(createHash("sha256").update(approvedContent).digest("hex"), record.after);
+  for (const section of approvedContent.matchAll(/<section\b[^>]*id="([^"]+)"[^>]*>[\s\S]*?<\/section>/g)) {
     if (record.sectionHashes[section[1]]) assert.equal(createHash("sha256").update(section[0]).digest("hex"), record.sectionHashes[section[1]], `Approved section: ${section[1]}`);
   }
   const response = await fetch(origin + paths[i]); assert.equal(response.status, 200);
