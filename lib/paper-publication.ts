@@ -16,6 +16,9 @@ export type Paper = {
   publicationDate?: string;
   source: string;
   authorApprovalDate?: string;
+  submissionStatus?: "Not Submitted";
+  ctaLabel?: string;
+  catalogCategory?: string;
   series?: { id: string; name: string; position: number };
   conceptualRole?: string;
   guidingQuestion?: string;
@@ -83,7 +86,7 @@ export function renderPaper(source: string, paper: Paper, origin: string, catalo
     genre: paper.type,
     inLanguage: paper.languageCode,
     version: paper.version,
-    creativeWorkStatus: `${paper.status} · ${paper.releaseStage}`,
+    creativeWorkStatus: `${paper.status} · ${paper.releaseStage}${paper.submissionStatus ? ` · ${paper.submissionStatus}` : ""}`,
     description: paper.subtitle,
     author: { "@type": paper.author.type ?? "Person", "@id": new URL(paper.author.idPath, origin).href, name: paper.author.name },
     ...(paper.series ? {

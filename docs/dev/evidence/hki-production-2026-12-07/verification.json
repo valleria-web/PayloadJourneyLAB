@@ -1,0 +1,230 @@
+{
+  "checkedAt": "2026-12-07T16:42:03.258Z",
+  "pages": [
+    {
+      "path": "/papers/the-human-knowledge-incorporation-society",
+      "status": 200,
+      "url": "https://www.payloadjourneylab.com/papers/the-human-knowledge-incorporation-society",
+      "headers": {
+        "content-type": "text/html; charset=utf-8",
+        "x-robots-tag": "index, follow",
+        "date": "Mon, 07 Dec 2026 16:42:03 GMT",
+        "etag": "W/\"94411415a4fa246dd1d17bf9a22a6e89\"",
+        "x-vercel-id": "fra1::zc9x6-1796661723590-ca44875d0790"
+      },
+      "sha256": "5e229ae6952c6cccde56663d1082103ad4607355035b2d317cc02d8d1dfd8e08",
+      "sourceMatches": false,
+      "canonical": "https://www.payloadjourneylab.com/papers/the-human-knowledge-incorporation-society",
+      "robots": "index, follow",
+      "linksToCollection": [
+        "/papers/the-human-knowledge-incorporation-society-in-practice",
+        "/papers/building-the-human-knowledge-incorporation-society",
+        "/papers/hki/research-references"
+      ],
+      "notSubmitted": false
+    },
+    {
+      "path": "/papers/the-human-knowledge-incorporation-society-in-practice",
+      "status": 200,
+      "url": "https://www.payloadjourneylab.com/papers/the-human-knowledge-incorporation-society-in-practice",
+      "headers": {
+        "content-type": "text/html; charset=utf-8",
+        "x-robots-tag": "index, follow",
+        "date": "Mon, 07 Dec 2026 16:42:03 GMT",
+        "etag": "W/\"f370542eea2ff58a85e4a1debde852c5\"",
+        "x-vercel-id": "fra1::zc9x6-1796661723705-004bdf2c6f53"
+      },
+      "sha256": "0fa3bcf123e6a43e2102f35e23ddd48b89572357b7582b1f7de272512918893f",
+      "sourceMatches": false,
+      "canonical": "https://www.payloadjourneylab.com/papers/the-human-knowledge-incorporation-society-in-practice",
+      "robots": "index, follow",
+      "linksToCollection": [
+        "/papers/the-human-knowledge-incorporation-society",
+        "/papers/building-the-human-knowledge-incorporation-society",
+        "/papers/hki/research-references"
+      ],
+      "notSubmitted": false
+    },
+    {
+      "path": "/papers/building-the-human-knowledge-incorporation-society",
+      "status": 200,
+      "url": "https://www.payloadjourneylab.com/papers/building-the-human-knowledge-incorporation-society",
+      "headers": {
+        "content-type": "text/html; charset=utf-8",
+        "x-robots-tag": "index, follow",
+        "date": "Mon, 07 Dec 2026 16:42:04 GMT",
+        "etag": "W/\"a3a4dc61a8b8cc515b465624a587ae3f\"",
+        "x-vercel-id": "fra1::zc9x6-1796661723891-1cef6e8a34e2"
+      },
+      "sha256": "efdc8a87c8483058ca47100aada9b3d34f82aa3ccf2abb0f9aac0802d117d988",
+      "sourceMatches": false,
+      "canonical": "https://www.payloadjourneylab.com/papers/building-the-human-knowledge-incorporation-society",
+      "robots": "index, follow",
+      "linksToCollection": [
+        "/papers/the-human-knowledge-incorporation-society",
+        "/papers/the-human-knowledge-incorporation-society-in-practice",
+        "/papers/hki/research-references"
+      ],
+      "notSubmitted": false
+    },
+    {
+      "path": "/papers/the-economics-of-human-knowledge-incorporation",
+      "status": 404,
+      "url": "https://www.payloadjourneylab.com/papers/the-economics-of-human-knowledge-incorporation",
+      "headers": {
+        "content-type": "text/html; charset=utf-8",
+        "x-robots-tag": null,
+        "date": "Mon, 07 Dec 2026 16:42:04 GMT",
+        "etag": "W/\"a20b6c6e0f767a8c50245bbaec96d717\"",
+        "x-vercel-id": "fra1::zc9x6-1796661724098-659daeeb6c71"
+      },
+      "sha256": "e599384fbf9fb254be458ecfd8ed90d883cef05502e5a15854d46809d147c84d",
+      "sourceMatches": false,
+      "canonical": "https://www.payloadjourneylab.com",
+      "robots": "noindex",
+      "linksToCollection": [],
+      "notSubmitted": false
+    },
+    {
+      "path": "/papers/hki/research-grant-proposal",
+      "status": 404,
+      "url": "https://www.payloadjourneylab.com/papers/hki/research-grant-proposal",
+      "headers": {
+        "content-type": "text/html; charset=utf-8",
+        "x-robots-tag": null,
+        "date": "Mon, 07 Dec 2026 16:42:04 GMT",
+        "etag": "W/\"a20b6c6e0f767a8c50245bbaec96d717\"",
+        "x-vercel-id": "fra1::6w8sr-1796661724294-cef8ceea87ef"
+      },
+      "sha256": "e599384fbf9fb254be458ecfd8ed90d883cef05502e5a15854d46809d147c84d",
+      "sourceMatches": false,
+      "canonical": "https://www.payloadjourneylab.com",
+      "robots": "noindex",
+      "linksToCollection": [],
+      "notSubmitted": false
+    },
+    {
+      "path": "/papers/hki/research-references",
+      "status": 200,
+      "url": "https://www.payloadjourneylab.com/papers/hki/research-references",
+      "headers": {
+        "content-type": "text/html; charset=utf-8",
+        "x-robots-tag": "noindex, nofollow",
+        "date": "Mon, 07 Dec 2026 16:42:04 GMT",
+        "etag": "W/\"01d03f548a7443ddf99fca4f69c9624e\"",
+        "x-vercel-id": "fra1::df9sg-1796661724322-bc57baf4ad8f"
+      },
+      "sha256": "f0b23aa7b52eb7a205ea621a0d886943745434479e7ab98793a69bcd3fb015bd",
+      "sourceMatches": false,
+      "canonical": "https://www.payloadjourneylab.com/papers/hki/research-references",
+      "robots": "noindex, nofollow",
+      "linksToCollection": [
+        "/papers/the-human-knowledge-incorporation-society",
+        "/papers/the-human-knowledge-incorporation-society-in-practice",
+        "/papers/building-the-human-knowledge-incorporation-society"
+      ],
+      "notSubmitted": false
+    },
+    {
+      "path": "/papers",
+      "status": 200,
+      "url": "https://www.payloadjourneylab.com/papers",
+      "headers": {
+        "content-type": "text/html; charset=utf-8",
+        "x-robots-tag": null,
+        "date": "Mon, 07 Dec 2026 16:42:04 GMT",
+        "etag": "W/\"15d961ee3fb42596d539e768df881899\"",
+        "x-vercel-id": "fra1::df9sg-1796661724354-1298a79f4422"
+      },
+      "sha256": "88ee46dd1ee6453d3c97201871c94eae75ac9f580ba0e0004fd3a7884c59fe04",
+      "sourceMatches": null,
+      "canonical": "https://www.payloadjourneylab.com/papers",
+      "robots": "index, follow",
+      "linksToCollection": [
+        "/papers/the-human-knowledge-incorporation-society",
+        "/papers/the-human-knowledge-incorporation-society-in-practice",
+        "/papers/building-the-human-knowledge-incorporation-society",
+        "/papers/hki/research-references"
+      ],
+      "notSubmitted": false
+    }
+  ],
+  "browser": [
+    {
+      "width": 1440,
+      "path": "/papers",
+      "status": 200,
+      "title": "Papers | Payload Journey LAB",
+      "h1": [
+        "Papers"
+      ],
+      "cards": [
+        "HKI-001 — The PhilosophyWhy should humanity consider this society?HKI-001 · Foundational EssayThe Human Knowledge Incorporation SocietyWhat if learning becomes the work of the future?Author Approved · Release CandidateInitiativeHuman Knowledge Incorporation (HKI)Foundation dateDecember 2, 2026Version0.1LanguagePortuguese (Brazil)Author approval2026-12-02This foundational essay proposes questions for investigation; it does not report validated experimental results or imply peer review.Read Paper: The Human Knowledge Incorporation Society",
+        "HKI-002 — The SocietyHow could this society function?HKI-002 · Conceptual Society SimulationThe Human Knowledge Incorporation Society in PracticeA conceptual simulation of education, economics, science and governance in the age of artificial intelligence.Author Approved · Release CandidateInitiativeHuman Knowledge Incorporation (HKI)Foundation dateDecember 2, 2026Version0.1LanguagePortuguese (Brazil)Author approval2026-12-03A conceptual simulation, not a prediction, empirical validation or demonstration of economic feasibility. Author approval does not imply peer review.Read Paper: The Human Knowledge Incorporation Society in Practice",
+        "HKI-003 — The TransitionHow can we investigate this transition today?HKI-003 · Implementation Research Agenda · Conceptual ProposalBuilding the Human Knowledge Incorporation SocietyEight research domains and an experimental roadmap for starting today.Author Approved · Release CandidateInitiativeHuman Knowledge Incorporation (HKI)Foundation dateDecember 2, 2026Version0.2LanguagePortuguese (Brazil)Author approval2026-12-06A conceptual proposal and experimental research agenda; no pilot results, validated efficacy or economic feasibility are claimed. Author approval does not imply peer review.Read Paper: Building the Human Knowledge Incorporation Society",
+        "HKI · Research Evidence & Bibliographical RepositoryHKI — Research References & Contemporary EvidenceScientific, economic and institutional foundations of Human Knowledge Incorporation.A continuously evolving collection of scientific research, economic proposals, institutional initiatives and contemporary evidence relevant to the HKI research program.Author Review Pending · DraftInitiativeHuman Knowledge Incorporation (HKI)Document typeResearch References & Contemporary EvidenceFoundation dateDecember 6, 2026Version0.1LanguagePortuguese (Brazil)Explore References: HKI — Research References & Contemporary Evidence"
+      ],
+      "overflow": false
+    },
+    {
+      "width": 1440,
+      "path": "/papers/the-economics-of-human-knowledge-incorporation",
+      "status": 404,
+      "title": "404: This page could not be found.",
+      "h1": [
+        "404"
+      ],
+      "cards": [],
+      "overflow": false
+    },
+    {
+      "width": 1440,
+      "path": "/papers/hki/research-grant-proposal",
+      "status": 404,
+      "title": "404: This page could not be found.",
+      "h1": [
+        "404"
+      ],
+      "cards": [],
+      "overflow": false
+    },
+    {
+      "width": 390,
+      "path": "/papers",
+      "status": 200,
+      "title": "Papers | Payload Journey LAB",
+      "h1": [
+        "Papers"
+      ],
+      "cards": [
+        "HKI-001 — The PhilosophyWhy should humanity consider this society?HKI-001 · Foundational EssayThe Human Knowledge Incorporation SocietyWhat if learning becomes the work of the future?Author Approved · Release CandidateInitiativeHuman Knowledge Incorporation (HKI)Foundation dateDecember 2, 2026Version0.1LanguagePortuguese (Brazil)Author approval2026-12-02This foundational essay proposes questions for investigation; it does not report validated experimental results or imply peer review.Read Paper: The Human Knowledge Incorporation Society",
+        "HKI-002 — The SocietyHow could this society function?HKI-002 · Conceptual Society SimulationThe Human Knowledge Incorporation Society in PracticeA conceptual simulation of education, economics, science and governance in the age of artificial intelligence.Author Approved · Release CandidateInitiativeHuman Knowledge Incorporation (HKI)Foundation dateDecember 2, 2026Version0.1LanguagePortuguese (Brazil)Author approval2026-12-03A conceptual simulation, not a prediction, empirical validation or demonstration of economic feasibility. Author approval does not imply peer review.Read Paper: The Human Knowledge Incorporation Society in Practice",
+        "HKI-003 — The TransitionHow can we investigate this transition today?HKI-003 · Implementation Research Agenda · Conceptual ProposalBuilding the Human Knowledge Incorporation SocietyEight research domains and an experimental roadmap for starting today.Author Approved · Release CandidateInitiativeHuman Knowledge Incorporation (HKI)Foundation dateDecember 2, 2026Version0.2LanguagePortuguese (Brazil)Author approval2026-12-06A conceptual proposal and experimental research agenda; no pilot results, validated efficacy or economic feasibility are claimed. Author approval does not imply peer review.Read Paper: Building the Human Knowledge Incorporation Society",
+        "HKI · Research Evidence & Bibliographical RepositoryHKI — Research References & Contemporary EvidenceScientific, economic and institutional foundations of Human Knowledge Incorporation.A continuously evolving collection of scientific research, economic proposals, institutional initiatives and contemporary evidence relevant to the HKI research program.Author Review Pending · DraftInitiativeHuman Knowledge Incorporation (HKI)Document typeResearch References & Contemporary EvidenceFoundation dateDecember 6, 2026Version0.1LanguagePortuguese (Brazil)Explore References: HKI — Research References & Contemporary Evidence"
+      ],
+      "overflow": false
+    },
+    {
+      "width": 390,
+      "path": "/papers/the-economics-of-human-knowledge-incorporation",
+      "status": 404,
+      "title": "404: This page could not be found.",
+      "h1": [
+        "404"
+      ],
+      "cards": [],
+      "overflow": false
+    },
+    {
+      "width": 390,
+      "path": "/papers/hki/research-grant-proposal",
+      "status": 404,
+      "title": "404: This page could not be found.",
+      "h1": [
+        "404"
+      ],
+      "cards": [],
+      "overflow": false
+    }
+  ]
+}

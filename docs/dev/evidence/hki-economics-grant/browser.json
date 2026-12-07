@@ -1,0 +1,26 @@
+[
+  {
+    "width": 1440,
+    "cards": 6,
+    "journeys": 4,
+    "keyboardNavigation": "passed",
+    "overflow": false,
+    "pageErrors": []
+  },
+  {
+    "width": 390,
+    "cards": 6,
+    "journeys": 4,
+    "keyboardNavigation": "passed",
+    "overflow": false,
+    "pageErrors": []
+  },
+  {
+    "width": 320,
+    "cards": 6,
+    "journeys": 4,
+    "keyboardNavigation": "passed",
+    "overflow": false,
+    "pageErrors": []
+  }
+]

@@ -16,7 +16,7 @@ const { papers } = await loadModule("../content/papers.ts");
 const { renderPaper, paperPath, isIndexablePaper } = await loadModule("../lib/paper-publication.ts");
 const origin = process.env.PAPERS_VERIFY_URL ?? "http://127.0.0.1:3217";
 const canonical = "https://www.payloadjourneylab.com";
-assert.equal(papers.length, 3, "The evidence review is not an approved fourth paper");
+assert(!papers.some(paper => paper.id === hkiEvidence.id), "Evidence remains separate from the authored papers and grant");
 assert.equal(isIndexablePaper(hkiEvidence), false);
 const source = await readFile(new URL(`../${hkiEvidence.source}`, import.meta.url), "utf8");
 const response = await fetch(origin + paperPath(hkiEvidence));
@@ -46,8 +46,10 @@ const all = new Map([[paperPath(hkiEvidence), html]]);
 for (const paper of papers) {
   const page = await (await fetch(origin + paperPath(paper))).text();
   all.set(paperPath(paper), page);
-  assert(page.includes('id="contemporary-evidence"'));
-  assert(page.includes("A aprovação anterior não se estende automaticamente a este complemento."));
+  if (["HKI-001", "HKI-002", "HKI-003"].includes(paper.id)) {
+    assert(page.includes('id="contemporary-evidence"'));
+    assert(page.includes("A aprovação anterior não se estende automaticamente a este complemento."));
+  }
   assert(page.includes(`href="${paperPath(hkiEvidence)}"`));
 }
 // Every new contextual citation and reciprocal link resolves to a real local anchor.
@@ -60,7 +62,8 @@ for (const [pathname, page] of all) {
     if (url.hash) assert(all.get(url.pathname).includes(`id="${decodeURIComponent(url.hash.slice(1))}"`), `Broken fragment ${url.href}`);
   }
 }
-const evidence = JSON.parse(await readFile(new URL("../docs/dev/evidence/hki-research/source-integrity.json", import.meta.url), "utf8"));
+// Current approved navigation integration supersedes the earlier snapshot, retained as history.
+const evidence = JSON.parse(await readFile(new URL("../docs/dev/evidence/hki-economics-grant/source-integrity.json", import.meta.url), "utf8"));
 for (const record of evidence) {
   const body = await readFile(new URL(`../${record.file}`, import.meta.url), "utf8");
   assert.equal(createHash("sha256").update(body).digest("hex"), record.after, "Source changed after integrity verification");
