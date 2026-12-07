@@ -24,7 +24,8 @@
     "verify:root-readme": "node scripts/verify-root-readme-semantics.mjs",
     "verify:public-information-architecture": "node scripts/verify-public-information-architecture.mjs",
     "verify:papers": "node scripts/verify-papers.mjs",
-    "verify:hki-evidence": "node scripts/verify-hki-evidence.mjs"
+    "verify:hki-evidence": "node scripts/verify-hki-evidence.mjs",
+    "verify:hki-economics-grant": "node scripts/verify-hki-economics-grant.mjs"
   },
   "dependencies": {
     "lucide-react": "^0.468.0",

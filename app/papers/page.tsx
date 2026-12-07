@@ -33,11 +33,11 @@ export default function PapersPage() {
             return <article key={paper.id} lang="en" className="rounded-foundation-card border border-line bg-white p-6 sm:p-10">
             {paper.conceptualRole && <p className="mb-3 text-lg font-semibold text-ink">{paper.id} — {paper.conceptualRole}</p>}
             {paper.guidingQuestion && <p className="mb-5 text-lg text-graphite">{paper.guidingQuestion}</p>}
-            <p className="text-sm font-semibold text-accent">{isEvidence ? "HKI · Research Evidence & Bibliographical Repository" : `${paper.id} · ${paper.type}`}</p>
+            <p className="text-sm font-semibold text-accent">{isEvidence ? "HKI · Research Evidence & Bibliographical Repository" : `${paper.id} · ${paper.catalogCategory ?? paper.type}`}</p>
             <h3 className="mt-4 max-w-3xl text-3xl font-semibold tracking-tight text-ink sm:text-4xl">{paper.title}</h3>
             <p className="mt-4 text-lg text-graphite">{isEvidence ? "Scientific, economic and institutional foundations of Human Knowledge Incorporation." : paper.subtitle}</p>
             {isEvidence && <p className="mt-5 max-w-3xl text-graphite">A continuously evolving collection of scientific research, economic proposals, institutional initiatives and contemporary evidence relevant to the HKI research program.</p>}
-            <p className="mt-6 inline-block rounded-full bg-blush px-4 py-2 text-sm font-medium text-ink">{paper.status} · {paper.releaseStage}</p>
+            <p className="mt-6 inline-block rounded-full bg-blush px-4 py-2 text-sm font-medium text-ink">{paper.status} · {paper.releaseStage}{paper.submissionStatus && ` · ${paper.submissionStatus}`}</p>
             <dl className="mt-6 grid gap-5 text-sm sm:grid-cols-2 lg:grid-cols-4">
               <div><dt className="text-graphite">Initiative</dt><dd className="mt-1 font-medium">{paper.initiative}</dd></div>
               {isEvidence && <div><dt className="text-graphite">Document type</dt><dd className="mt-1 font-medium">Research References &amp; Contemporary Evidence</dd></div>}
@@ -47,7 +47,7 @@ export default function PapersPage() {
               {paper.authorApprovalDate && <div><dt className="text-graphite">Author approval</dt><dd className="mt-1 font-medium"><time dateTime={paper.authorApprovalDate}>{paper.authorApprovalDate}</time></dd></div>}
             </dl>
             {paper.scopeNote && <p className="mt-6 max-w-2xl text-sm text-graphite">{paper.scopeNote}</p>}
-            <div className="mt-6"><Button href={`/papers/${paper.slug}`} variant="secondary">{isEvidence ? "Explore References" : "Read Paper"}<span className="sr-only">: {paper.title}</span></Button></div>
+            <div className="mt-6"><Button href={`/papers/${paper.slug}`} variant="secondary">{isEvidence ? "Explore References" : paper.ctaLabel ?? "Read Paper"}<span className="sr-only">: {paper.title}</span></Button></div>
           </article>;
           })}
             </div>

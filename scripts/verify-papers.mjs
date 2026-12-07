@@ -43,7 +43,7 @@ for (const paper of papers) {
   assert.equal(schema["@type"], "Article");
   assert.equal(schema.author.name, paper.author.name);
   assert.equal(schema.version, paper.version);
-  assert.equal(schema.creativeWorkStatus, `${paper.status} · ${paper.releaseStage}`);
+  assert.equal(schema.creativeWorkStatus, `${paper.status} · ${paper.releaseStage}${paper.submissionStatus ? ` · ${paper.submissionStatus}` : ""}`);
   assert.equal(schema.datePublished, paper.publicationDate);
   assert(source.includes(`name="dc.identifier" content="${paper.id}"`));
   assert(source.includes(`name="dc.date" content="${paper.foundationDate}"`));
@@ -66,7 +66,7 @@ for (const paper of papers) {
     assert(source.includes(`href="${paperPath(target)}"`), "Canonical source must contain direct navigation");
     assert(target.relatedDocuments.some(entry => entry.id === paper.id), "Relationship must be bidirectional");
     const property = relation.relationship === "foundation" ? "citation" : "mentions";
-    assert(schema[property].some(entry => entry["@id"] === canonicalOrigin + paperPath(target) + "#article"));
+    assert.equal((schema[property] ?? []).some(entry => entry["@id"] === canonicalOrigin + paperPath(target) + "#article"), isIndexablePaper(target));
     assert.equal((await fetch(origin + paperPath(target))).status, 200);
   }
   if (paper.id === "HKI-002") {
@@ -112,7 +112,7 @@ assert.equal([approved, draft].filter(isIndexablePaper).length, 1);
 // Approval is per document, never inherited from the series or parent.
 for (const held of papers) {
   const mixed = papers.map(entry => entry.id === held.id ? { ...entry, bibliographyVerified: false } : entry);
-  assert.equal(mixed.filter(isIndexablePaper).length, papers.length - 1);
+  assert.equal(mixed.filter(isIndexablePaper).length, papers.filter(isIndexablePaper).length - Number(isIndexablePaper(held)));
   assert(!mixed.filter(isIndexablePaper).some(entry => entry.id === held.id));
 }
 const unrelated = { ...paper, id: "independent-test", series: undefined };

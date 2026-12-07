@@ -10,7 +10,8 @@ export const dynamic = "force-static";
 export const dynamicParams = false;
 
 export function generateStaticParams() {
-  return papers.map(({ slug }) => ({ slug }));
+  // Nested documentary routes use the same renderer through their explicit route.
+  return papers.filter(({ slug }) => !slug.includes("/")).map(({ slug }) => ({ slug }));
 }
 
 export async function GET(_request: Request, { params }: { params: { slug: string } }) {
