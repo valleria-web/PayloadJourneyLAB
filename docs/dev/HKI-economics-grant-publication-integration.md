@@ -73,6 +73,8 @@ Reproduce browser checks with `node scripts/verify-hki-economics-browser.cjs` an
 
 ## External endpoint verification and pending actions
 
+Follow-up, December 7 at 16:42 UTC: [Production verification report](HKI-production-verification.md) records actual HTTP 404 responses for both new documents and a four-card live catalog. Production publication remains unverified; the evidence below describes the earlier integration-time check.
+
 No `.github`/`.vercel` deployment configuration or deployment script was found. The repository does not establish an operational deployment workflow or deployed commit provenance. The ticket permits the Ready for Deployment fallback; no release gates were bypassed.
 
 On December 7, 2026, external read-only checks of both expected canonical URLs returned “not accessible via this tool.” This is inconclusive, not proof of an HTTP 404 or a verified release. Local production responses are HTTP 200, but public publication is **not verified**.
